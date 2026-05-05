@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff006e">
+<meta name="description" content="GYES - Goal Yield Execution System">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GYES">
+<title>GYES - Goal Yield Execution System</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0413;
+  --bg2:#13072a;
+  --card:#150b25;
+  --input:#1f1135;
+  --border:#ff006e;
+  --gold:#ff006e;
+  --gold2:#00f0ff;
+  --magenta:#ff10f0;
+  --purple:#9d4edd;
+  --text:#f5f0ff;
+  --text2:#9b89b3;
+  --solo:#00f0ff;
+  --green:#00ff9d;
+  --grid:rgba(255,0,110,0.08);
+}
+[data-theme="light"]{
+  --bg:#ffeef7;
+  --bg2:#fce5f0;
+  --card:#fff;
+  --input:#ffe0ec;
+  --text:#1a0a1f;
+  --text2:#7d4d6d;
+  --solo:#0096c7;
+  --grid:rgba(255,0,110,0.04);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+  color:var(--text);
+  font-family:'Rajdhani','Segoe UI',sans-serif;
+  font-weight:600;
+  transition:background 0.3s;
+  min-height:100vh;
+}
+.container{max-width:480px;margin:0 auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.card{
+  background:linear-gradient(160deg, var(--card) 0%, rgba(31,17,53,0.85) 100%);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 0 0 1px rgba(255,0,110,0.15), 0 8px 32px rgba(255,0,110,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold2), var(--gold), transparent);
+  opacity:0.6;
+}
+h1{
+  font-family:'Audiowide',sans-serif;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-align:center;
+  margin:0 0 20px 0;
+  font-size:38px;
+  letter-spacing:6px;
+  filter:drop-shadow(0 0 16px rgba(255,0,110,0.5));
+}
+.label{font-size:11px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;font-weight:700;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center}
+.mode-tag{
+  background:linear-gradient(135deg,var(--gold),var(--magenta));
+  color:#fff;
+  padding:3px 10px;
+  border-radius:4px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  box-shadow:0 0 12px rgba(255,0,110,0.5);
+}
+.streak{
+  font-family:'Audiowide',sans-serif;
+  font-size:64px;
+  font-weight:400;
+  color:var(--gold);
+  text-align:center;
+  margin:14px 0;
+  text-shadow:0 0 10px var(--gold), 0 0 25px var(--gold), 0 0 50px rgba(255,0,110,0.5);
+  letter-spacing:2px;
+}
+.streak-solo{
+  font-family:'Audiowide',sans-serif;
+  font-size:64px;
+  font-weight:400;
+  color:var(--solo);
+  text-align:center;
+  margin:14px 0;
+  text-shadow:0 0 10px var(--solo), 0 0 25px var(--solo), 0 0 50px rgba(0,240,255,0.5);
+  letter-spacing:2px;
+}
+button{
+  width:100%;
+  padding:14px;
+  background:linear-gradient(135deg,var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
+  background-size:200% 100%;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  margin-top:8px;
+  transition:transform 0.15s, background-position 0.4s, box-shadow 0.2s;
+  box-shadow:0 0 20px rgba(255,0,110,0.4), 0 4px 16px rgba(0,0,0,0.4);
+  text-shadow:0 1px 2px rgba(0,0,0,0.4);
+}
+button:hover:not(:disabled){background-position:100% 0;box-shadow:0 0 30px rgba(255,16,240,0.6), 0 4px 20px rgba(0,0,0,0.4)}
+button:active:not(:disabled){transform:scale(0.97)}
+button:disabled{background:#2a1a3d;color:#6a5a7d;cursor:not-allowed;box-shadow:none;text-shadow:none}
+.btn-solo{background:linear-gradient(135deg,var(--gold2) 0%, var(--purple) 100%);box-shadow:0 0 20px rgba(0,240,255,0.4), 0 4px 16px rgba(0,0,0,0.4)}
+.btn-solo:hover:not(:disabled){box-shadow:0 0 30px rgba(0,240,255,0.6), 0 4px 20px rgba(0,0,0,0.4)}
+.btn-secondary{background:var(--input);color:var(--text);border:1px solid var(--border);box-shadow:0 0 10px rgba(255,0,110,0.15)}
+.btn-secondary:hover:not(:disabled){background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.1));box-shadow:0 0 15px rgba(255,0,110,0.3)}
+.btn-small{width:auto;padding:8px 14px;font-size:11px;margin:0;letter-spacing:1.5px}
+input{
+  width:100%;
+  padding:12px 14px;
+  background:var(--input);
+  border:1px solid rgba(255,0,110,0.4);
+  border-radius:8px;
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  margin:8px 0;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(0,240,255,0.15), inset 0 0 12px rgba(255,0,110,0.08)}
+input::placeholder{color:var(--text2)}
+.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.header-left h1{margin:0}
+.header-right{display:flex;gap:8px}
+.user-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px 14px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid var(--border);border-radius:10px;box-shadow:0 0 16px rgba(255,0,110,0.15)}
+.avatar-initials{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0a0413;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Audiowide',sans-serif;font-weight:400;font-size:14px;
+  box-shadow:0 0 16px rgba(255,0,110,0.5);
+  letter-spacing:1px;
+}
+.editable-name{flex:1;cursor:pointer;font-weight:700;letter-spacing:1px;font-size:15px}
+.editable-name:hover{color:var(--gold2)}
+.logout{width:auto;padding:8px 14px;font-size:11px;background:rgba(255,0,110,0.15);color:var(--text);border:1px solid rgba(255,0,110,0.3);box-shadow:none;letter-spacing:1.5px}
+.offline{background:linear-gradient(135deg,#ff0050,#ff10f0);color:#fff;padding:10px;text-align:center;border-radius:8px;margin-bottom:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px;box-shadow:0 0 16px rgba(255,16,240,0.4)}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;padding:14px 24px;border-radius:8px;font-weight:700;letter-spacing:1.5px;z-index:9999;animation:slideDown 0.3s;box-shadow:0 0 28px rgba(255,16,240,0.6);text-transform:uppercase;font-size:13px}
+@keyframes slideDown{from{top:-50px;opacity:0}to{top:20px;opacity:1}}
+.spinner{width:48px;height:48px;margin:100px auto;border:3px solid rgba(255,0,110,0.2);border-top:3px solid var(--gold);border-right:3px solid var(--gold2);border-radius:50%;animation:spin 1s linear infinite;box-shadow:0 0 24px rgba(255,0,110,0.4)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85vh}
+.login-logo{
+  font-family:'Audiowide',sans-serif;
+  font-size:72px;
+  font-weight:400;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:8px;
+  letter-spacing:10px;
+  filter:drop-shadow(0 0 24px rgba(255,0,110,0.6));
+}
+.login-tag{font-size:10px;letter-spacing:6px;color:var(--text2);text-transform:uppercase;margin-bottom:48px;font-weight:600}
+.login-form{width:100%;max-width:340px}
+.build-container{position:relative;width:100%;height:240px;background:linear-gradient(160deg,var(--input),var(--card));border:1px solid rgba(255,0,110,0.2);border-radius:10px;margin:12px 0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.build-container::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 80%, rgba(255,0,110,0.15), transparent 60%);pointer-events:none}
+.build-part{position:absolute;bottom:0;width:100%;height:auto;animation:dropIn 0.5s ease-out;color:var(--gold2);font-family:'Audiowide',sans-serif;font-size:24px;text-shadow:0 0 16px var(--gold2)}
+.build-reveal{width:100%;height:100%;object-fit:contain;animation:fadeIn 0.8s ease-out;filter:drop-shadow(0 0 16px rgba(255,0,110,0.5));position:relative;z-index:2}
+@keyframes dropIn{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+.build-empty{text-align:center;color:var(--text2);padding:40px 20px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
+.build-progress{text-align:center;font-family:'Audiowide',sans-serif;font-size:20px;color:var(--gold2);margin:12px 0;letter-spacing:3px;text-shadow:0 0 12px rgba(0,240,255,0.5)}
+.water-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+.water-bottle{aspect-ratio:1;background:var(--input);border:1px solid rgba(0,240,255,0.3);border-radius:5px;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden}
+.water-bottle:hover{border-color:var(--gold2);box-shadow:0 0 12px rgba(0,240,255,0.4)}
+.water-bottle.filled{background:linear-gradient(180deg,#00f0ff 0%,#0096c7 100%);border-color:#00f0ff;box-shadow:0 0 12px rgba(0,240,255,0.6), inset 0 1px 0 rgba(255,255,255,0.3)}
+.water-bottle.filled::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.4),transparent 40%);pointer-events:none}
+.water-count{text-align:center;font-family:'Audiowide',sans-serif;font-size:28px;color:var(--gold2);margin:8px 0;letter-spacing:2px;text-shadow:0 0 14px rgba(0,240,255,0.5)}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.day{aspect-ratio:1;background:var(--input);border:1px solid rgba(255,0,110,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Audiowide',sans-serif;font-size:12px;color:var(--text2);letter-spacing:1px}
+.day-done{background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;border-color:var(--gold);box-shadow:0 0 14px rgba(255,0,110,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4)}
+.chat-box{max-height:300px;overflow-y:auto;background:rgba(10,4,19,0.5);border:1px solid rgba(255,0,110,0.15);border-radius:8px;padding:12px;margin-bottom:8px}
+.chat-box::-webkit-scrollbar{width:6px}
+.chat-box::-webkit-scrollbar-track{background:transparent}
+.chat-box::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--gold2));border-radius:3px}
+.chat-msg{margin-bottom:10px;padding:10px 12px;background:linear-gradient(135deg,var(--card),var(--input));border-radius:8px;border-left:3px solid var(--gold);font-weight:500;font-size:14px}
+.chat-msg:nth-child(even){border-left-color:var(--gold2)}
+.chat-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.chat-initials{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0413;display:flex;align-items:center;justify-content:center;font-family:'Audiowide',sans-serif;font-size:10px;letter-spacing:1px}
+.chat-header strong{font-weight:700;letter-spacing:1px;font-size:13px;color:var(--gold2)}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1;margin:0}
+.chat-input-row button{width:auto;padding:12px 22px;margin:0}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn 0.2s}
+.modal{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:14px;padding:24px;max-width:400px;width:90%;box-shadow:0 0 40px rgba(255,0,110,0.4), 0 20px 60px rgba(0,0,0,0.6);animation:dropIn 0.3s ease-out}
+.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.build-option-group{display:flex;flex-direction:column;gap:8px}
+.build-option-group button{margin:0}
+.build-label{font-size:10px;text-transform:uppercase;color:var(--gold2);text-align:center;margin-bottom:4px;letter-spacing:2px;font-weight:700}
+.keyin-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at center, var(--bg2) 0%, #000 100%);display:flex;align-items:center;justify-content:center;z-index:99999;overflow:hidden}
+.keyin-overlay::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,0,110,0.06) 1px, transparent 1px),linear-gradient(90deg, rgba(255,0,110,0.06) 1px, transparent 1px);background-size:30px 30px;animation:gridMove 4s linear infinite}
+@keyframes gridMove{from{background-position:0 0}to{background-position:30px 30px}}
+.keyin-content{position:relative;text-align:center;z-index:1}
+.keyin-logo{
+  font-family:'Audiowide',sans-serif;
+  font-size:84px;
+  font-weight:400;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:14px;
+  filter:drop-shadow(0 0 24px rgba(255,0,110,0.7));
+  animation:keyIn 2.5s ease-out;
+}
+.keyin-line{width:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--magenta),var(--gold2),transparent);margin:24px auto;animation:lineGrow 2s ease-out 0.5s forwards;box-shadow:0 0 20px rgba(255,0,110,0.6)}
+.keyin-tag{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:8px;color:var(--text2);text-transform:uppercase;animation:fadeIn 1s ease-out 1.2s both;font-weight:600}
+@keyframes keyIn{0%{opacity:0;transform:scale(0.5) rotateX(90deg)}50%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes lineGrow{to{width:240px}}
+.keyin-overlay.fadeout{animation:fadeOutAnim 1s forwards}
+@keyframes fadeOutAnim{to{opacity:0}}
+
+/* Hide emergent badge on small screens for better PWA feel — keep on desktop */
+@media (max-width: 600px){
+  #emergent-badge{display:none !important}
+}
+</style>
+</head>
+<body>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+<div id="root"></div>
+<div class="container">
+  <div id="app"><div class="spinner"></div></div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA141cPBFnExeSeZ2ITbJaRr68yPVkcib4",
+  authDomain: "gyes-7b908.firebaseapp.com",
+  projectId: "gyes-7b908",
+  storageBucket: "gyes-7b908.firebasestorage.app",
+  messagingSenderId: "353680555280",
+  appId: "1:353680555280:web:12812e9a3800d092937995"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let userData = null;
+let mode = 'build';
+let theme = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', theme);
+
+// Miami Vice themed car SVG
+const IMAGES = {
+  'car-fast-3': 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13072a"/><stop offset="1" stop-color="#0a0413"/></linearGradient><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="0.5" stop-color="#ff10f0"/><stop offset="1" stop-color="#00f0ff"/></linearGradient><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff10f0"/><stop offset="0.5" stop-color="#ff006e"/><stop offset="1" stop-color="#ffaa00"/></linearGradient></defs><rect fill="url(#bg)" width="400" height="240"/><circle cx="200" cy="160" r="70" fill="url(#sun)" opacity="0.85"/><line x1="0" y1="170" x2="400" y2="170" stroke="#ff006e" stroke-width="1" opacity="0.5"/><line x1="0" y1="180" x2="400" y2="180" stroke="#ff006e" stroke-width="1" opacity="0.4"/><line x1="0" y1="195" x2="400" y2="195" stroke="#ff006e" stroke-width="1" opacity="0.3"/><g transform="translate(50, 100)"><rect x="0" y="40" width="300" height="50" fill="url(#body)" rx="6"/><polygon points="0,40 80,0 220,0 300,40" fill="url(#body)" opacity="0.9"/><rect x="90" y="8" width="120" height="32" fill="#0a0413" rx="3" opacity="0.7"/><ellipse cx="70" cy="90" rx="36" ry="28" fill="#0a0413"/><ellipse cx="70" cy="90" rx="20" ry="14" fill="#00f0ff" opacity="0.4"/><ellipse cx="230" cy="90" rx="36" ry="28" fill="#0a0413"/><ellipse cx="230" cy="90" rx="20" ry="14" fill="#00f0ff" opacity="0.4"/><circle cx="290" cy="55" r="6" fill="#fff" opacity="0.9"/><circle cx="285" cy="65" r="4" fill="#fff" opacity="0.7"/></g></svg>`)
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    await loadUserData();
+    showKeyIn();
+  } else {
+    showLoginScreen();
+  }
+});
+
+function showKeyIn() {
+  document.getElementById('app').innerHTML = `<div class="keyin-overlay"><div class="keyin-content"><div class="keyin-logo">GYES</div><div class="keyin-line"></div><div class="keyin-tag">Goal · Yield · Execution</div></div></div>`;
+  setTimeout(() => {
+    const o = document.querySelector('.keyin-overlay');
+    if (o) o.classList.add('fadeout');
+    setTimeout(showDashboard, 1000);
+  }, 2500);
+}
+
+function showLoginScreen() {
+  document.getElementById('app').innerHTML = `
+    <div class="login-screen">
+      <div class="login-logo">GYES</div>
+      <div class="login-tag">Goal · Yield · Execution</div>
+      <div class="login-form">
+        <input id="email" type="email" placeholder="Email" data-testid="login-email-input" autocomplete="email">
+        <input id="password" type="password" placeholder="Password" data-testid="login-password-input" autocomplete="current-password">
+        <button onclick="window.handleLogin()" data-testid="login-submit-button">Login</button>
+        <button class="btn-secondary" onclick="window.handleSignup()" data-testid="signup-submit-button">Sign Up</button>
+      </div>
+    </div>`;
+}
+
+window.handleLogin = async () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  try { await signInWithEmailAndPassword(auth, email, password); }
+  catch (e) { toast(e.message); }
+};
+
+window.handleSignup = async () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      email, name: email.split('@')[0],
+      streak: 0, soloStreak: 0,
+      lastCheckIn: null, waterToday: 0,
+      build: null, buildStage: 0, buildType: null,
+      createdAt: serverTimestamp()
+    });
+  } catch (e) { toast(e.message); }
+};
+
+async function loadUserData() {
+  const snap = await getDoc(doc(db, 'users', currentUser.uid));
+  userData = snap.data();
+  const today = new Date().toDateString();
+  if (userData.lastCheckIn !== today) userData.waterToday = 0;
+}
+
+function showDashboard() {
+  const isSolo = mode === 'solo';
+  const streak = isSolo ? userData.soloStreak : userData.streak;
+  const checkedToday = userData.lastCheckIn === new Date().toDateString();
+  document.getElementById('app').innerHTML = `
+    ${!navigator.onLine ? '<div class="offline">Offline Mode</div>' : ''}
+    <div class="header-row">
+      <div class="header-left"><h1>GYES</h1></div>
+      <div class="header-right">
+        <button class="btn-small btn-secondary" onclick="window.toggleTheme()" data-testid="theme-toggle-button">${theme === 'dark' ? 'Light' : 'Dark'}</button>
+        <button class="btn-small btn-secondary" onclick="window.toggleMode()" data-testid="mode-toggle-button">${isSolo ? 'Build' : 'Solo'}</button>
+      </div>
+    </div>
+    <div class="user-row">
+      <div class="avatar-initials">${getInitials(userData.name)}</div>
+      <div class="editable-name" onclick="window.editName()" data-testid="user-name-display">${userData.name}</div>
+      <button class="logout" onclick="window.logout()" data-testid="logout-button">Logout</button>
+    </div>
+    <div class="card">
+      <div class="label">
+        <span>${isSolo ? 'Solo Streak' : 'Build Streak'}</span>
+        <span class="mode-tag">${isSolo ? 'SOLO' : 'BUILD'}</span>
+      </div>
+      <div class="${isSolo ? 'streak-solo' : 'streak'}" data-testid="streak-count">${streak}</div>
+      <button ${checkedToday ? 'disabled' : ''} onclick="window.checkIn()" class="${isSolo ? 'btn-solo' : ''}" data-testid="check-in-button">
+        ${checkedToday ? '✓ Checked In Today' : 'Check In'}
+      </button>
+    </div>
+    ${!isSolo ? renderBuildCard() : ''}
+    ${renderWaterCard()}
+    ${renderWeekCard()}
+    ${renderChatCard()}
+  `;
+  listenToChat();
+}
+
+function renderBuildCard() {
+  const hasBuild = userData.build && userData.buildType;
+  if (!hasBuild) {
+    return `<div class="card">
+      <div class="label">Dream Build</div>
+      <div class="build-empty">No build selected</div>
+      <button onclick="window.showBuildModal()" data-testid="select-build-button">Select Build</button>
+    </div>`;
+  }
+  const stage = userData.buildStage;
+  const total = 3;
+  const buildImg = userData.buildType === 'car' && stage === 3 ? IMAGES['car-fast-3'] : null;
+  return `<div class="card">
+    <div class="label">Dream Build <button class="btn-small btn-secondary" onclick="window.showBuildModal()" data-testid="change-build-button">Change</button></div>
+    <div class="build-container">
+      ${buildImg ? `<img src="${buildImg}" class="build-reveal" alt="build">` :
+        stage > 0 ? `<div class="build-part">Stage ${stage}/${total}</div>` :
+        '<div class="build-empty">Start checking in to build</div>'}
+    </div>
+    <div class="build-progress">${stage}/${total} Days</div>
+  </div>`;
+}
+
+function renderWaterCard() {
+  const bottles = Array(8).fill(0).map((_, i) =>
+    `<div class="water-bottle ${i < userData.waterToday ? 'filled' : ''}" onclick="window.drinkWater(${i+1})" data-testid="water-bottle-${i+1}"></div>`
+  ).join('');
+  return `<div class="card">
+    <div class="label">Water Tracker</div>
+    <div class="water-count" data-testid="water-count">${userData.waterToday}/8</div>
+    <div class="water-grid">${bottles}</div>
+  </div>`;
+}
+
+function renderWeekCard() {
+  const days = ['S','M','T','W','T','F','S'];
+  const today = new Date();
+  const week = Array(7).fill(0).map((_, i) => {
+    const d = new Date(today);
+    d.setDate(today.getDate() - today.getDay() + i);
+    const done = userData.lastCheckIn === d.toDateString();
+    return `<div class="day ${done ? 'day-done' : ''}">${days[i]}</div>`;
+  }).join('');
+  return `<div class="card">
+    <div class="label">This Week</div>
+    <div class="week-grid">${week}</div>
+  </div>`;
+}
+
+function renderChatCard() {
+  return `<div class="card">
+    <div class="label">Squad Chat</div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" placeholder="Message..." onkeydown="if(event.key==='Enter')window.sendChat()" data-testid="chat-message-input">
+      <button onclick="window.sendChat()" data-testid="chat-send-button">Send</button>
+    </div>
+  </div>`;
+}
+
+window.checkIn = async () => {
+  const today = new Date().toDateString();
+  const field = mode === 'solo' ? 'soloStreak' : 'streak';
+  const newStreak = userData[field] + 1;
+  const updates = { lastCheckIn: today, [field]: newStreak };
+  if (mode === 'build' && userData.buildStage < 3) {
+    updates.buildStage = userData.buildStage + 1;
+  }
+  await updateDoc(doc(db, 'users', currentUser.uid), updates);
+  userData = { ...userData, ...updates };
+  toast(`+1 Day! Streak: ${newStreak}`);
+  showDashboard();
+};
+
+window.drinkWater = async (count) => {
+  await updateDoc(doc(db, 'users', currentUser.uid), { waterToday: count });
+  userData.waterToday = count;
+  showDashboard();
+};
+
+window.toggleMode = () => { mode = mode === 'build' ? 'solo' : 'build'; showDashboard(); };
+
+window.toggleTheme = () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', theme);
+  document.documentElement.setAttribute('data-theme', theme);
+  showDashboard();
+};
+
+window.editName = async () => {
+  const name = prompt('Enter name:', userData.name);
+  if (name) {
+    await updateDoc(doc(db, 'users', currentUser.uid), { name });
+    userData.name = name;
+    showDashboard();
+  }
+};
+
+window.logout = () => signOut(auth);
+
+window.showBuildModal = () => {
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)this.remove()">
+      <div class="modal">
+        <div class="label">Select Build</div>
+        <div class="build-grid">
+          <div class="build-option-group">
+            <div class="build-label">Body</div>
+            <button onclick="window.selectBuild('muscle','body')" data-testid="build-muscle">Muscle</button>
+            <button onclick="window.selectBuild('sixpack','body')" data-testid="build-sixpack">Six Pack</button>
+          </div>
+          <div class="build-option-group">
+            <div class="build-label">Car</div>
+            <button onclick="window.selectBuild('fast','car')" data-testid="build-fast-car">Fast Car</button>
+            <button onclick="window.selectBuild('moto','car')" data-testid="build-motorcycle">Motorcycle</button>
+          </div>
+        </div>
+        <button class="btn-secondary" onclick="document.querySelector('.modal-overlay').remove()" data-testid="build-modal-cancel">Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+};
+
+window.selectBuild = async (build, type) => {
+  await updateDoc(doc(db, 'users', currentUser.uid), { build, buildType: type, buildStage: 0 });
+  userData.build = build;
+  userData.buildType = type;
+  userData.buildStage = 0;
+  document.querySelector('.modal-overlay').remove();
+  showDashboard();
+};
+
+window.sendChat = async () => {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  await addDoc(collection(db, 'chat'), {
+    text, uid: currentUser.uid, name: userData.name, ts: serverTimestamp()
+  });
+  input.value = '';
+};
+
+let chatUnsub = null;
+function listenToChat() {
+  if (chatUnsub) chatUnsub();
+  const q = query(collection(db, 'chat'), orderBy('ts', 'desc'));
+  chatUnsub = onSnapshot(q, (snap) => {
+    const box = document.getElementById('chatBox');
+    if (!box) return;
+    box.innerHTML = snap.docs.reverse().map(d => {
+      const m = d.data();
+      return `<div class="chat-msg">
+        <div class="chat-header">
+          <div class="chat-initials">${getInitials(m.name || '??')}</div>
+          <strong>${m.name || 'Anon'}</strong>
+        </div>
+        ${escapeHtml(m.text || '')}
+      </div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+function getInitials(name) {
+  if (!name) return '??';
+  return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+  });
+}
+</script>
+
+<a id="emergent-badge" target="_blank" href="https://app.emergent.sh/?utm_source=emergent-badge"
+   style="display:inline-flex !important;box-sizing:border-box;width:178px;height:40px;padding:8px 12px;align-items:center !important;gap:8px;border-radius:50px !important;background:#000 !important;position:fixed !important;bottom:16px;right:16px;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif !important;font-size:12px !important;z-index:9999 !important;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M15.5702 8.13142C15.7729 8.0412 16.0007 8.18878 15.9892 8.4103C15.8374 11.3192 14.0965 14.0405 11.2531 15.3065C8.40964 16.5725 5.2224 16.0453 2.95912 14.2117C2.78676 14.072 2.82955 13.804 3.03219 13.7137L4.95677 12.8568C5.04866 12.8159 5.15446 12.823 5.24204 12.8725C6.73377 13.7153 8.59176 13.8649 10.2772 13.1145C11.9626 12.3641 13.0947 10.8833 13.4665 9.21075C13.4883 9.11256 13.5539 9.02918 13.6457 8.98827L15.5702 8.13142Z" fill="white"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3066 4.74698L15.5067 5.19653C15.5759 5.35178 15.5061 5.53366 15.3508 5.60278L1.29992 11.8586C1.14467 11.9278 0.962794 11.8579 0.893675 11.7027L0.701732 11.2716L0.693457 11.2531C-1.10317 7.21778 0.711626 2.49007 4.74692 0.693443C8.78221 -1.10318 13.51 0.711693 15.3066 4.74698ZM2.82356 8.55367C2.63552 8.63739 2.41991 8.51617 2.40853 8.31065C2.28373 6.05724 3.53858 3.85787 5.72286 2.88536C7.90715 1.91286 10.3813 2.45199 11.9724 4.05256C12.1175 4.19854 12.0633 4.43988 11.8753 4.5236L2.82356 8.55367Z" fill="white"/>
+  </svg>
+  <p style="color:#FFF !important;font-family:'Inter',sans-serif !important;font-size:13px !important;font-weight:600 !important;line-height:20px !important;margin:0 !important;white-space:nowrap !important;">Made with Emergent</p>
+</a>
+
+<script>
+!(function(t,e){var o,n,p,r;e.__SV||((window.posthog=e),(e._i=[]),(e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&((t=t[o[0]]),(e=o[1])),(t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))})}((p=t.createElement("script")).type="text/javascript"),(p.crossOrigin="anonymous"),(p.async=!0),(p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js"),(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?(u=e[a]=[]):(a="posthog"),u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])}),(e.__SV=1))})(document,window.posthog||[]);
+posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",session_recording:{recordCrossOriginIframes:true,capturePerformance:false}});
+</script>
+</body>
+</html>
