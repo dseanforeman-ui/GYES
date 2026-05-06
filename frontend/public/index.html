@@ -681,7 +681,7 @@ function renderBuildCard() {
     btnLabel = '🔒 Check In First';
     btnDisabled = true;
   } else if (builtToday) {
-    btnLabel = '✓ Built · Wait ' + (TEST_FAST_TIME ? '30s' : 'Tomorrow');
+    btnLabel = '🔒 Check In Again to Build';
     btnDisabled = true;
   } else {
     btnLabel = `🔨 Build Stage ${stage + 1}/${total}`;
