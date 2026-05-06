@@ -354,7 +354,7 @@ let theme = localStorage.getItem('theme') || 'dark';
 document.documentElement.setAttribute('data-theme', theme);
 
 // ===== TEST FLAGS — flip BOTH to false before App Store submit =====
-const APP_VERSION = 'v4.2026-01-r4-gps-iframe';
+const APP_VERSION = 'v4.2026-01-r5-fix-quote';
 const TEST_FAST_TIME = true;   // 30 seconds = 1 day (vs 24-hour cooldown)
 const TEST_BIG_RADIUS = true;  // 3-mile gym radius (vs 200m prod)
 
@@ -842,7 +842,10 @@ function checkInAtGym() {
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 }
 
+let _pendingGym = null;
+
 function showCharacterModal(gym, distMeters) {
+  _pendingGym = gym;
   const modal = document.createElement('div');
   modal.innerHTML = `
     <div class="modal-overlay" onclick="if(event.target===this)window.cancelGymCheckIn()">
@@ -851,14 +854,14 @@ function showCharacterModal(gym, distMeters) {
         <div style="text-align:center;color:var(--text2);font-size:11px;letter-spacing:1.5px;margin-top:-8px;margin-bottom:4px">${distMeters}m away · Pick who you train as</div>
         <div class="char-section">Character</div>
         <div class="char-grid">
-          ${CHARACTERS.map(c => `<button class="char-btn" onclick="window.confirmCheckIn('${c.id}', null, ${JSON.stringify(gym.name)})" data-testid="char-${c.id}">
+          ${CHARACTERS.map(c => `<button class="char-btn" onclick="window.confirmCheckIn('${c.id}', null)" data-testid="char-${c.id}">
             <div class="char-icon">${c.svg}</div>
             <div class="char-name">${c.name}</div>
           </button>`).join('')}
         </div>
         <div class="char-section">— or NPC —</div>
         <div class="char-grid">
-          ${NPCS.map(n => `<button class="char-btn npc-btn" onclick="window.confirmCheckIn(null, '${n.id}', ${JSON.stringify(gym.name)})" data-testid="npc-${n.id}">
+          ${NPCS.map(n => `<button class="char-btn npc-btn" onclick="window.confirmCheckIn(null, '${n.id}')" data-testid="npc-${n.id}">
             <div class="char-icon">${n.svg}</div>
             <div class="char-name">${n.name}</div>
           </button>`).join('')}
@@ -870,13 +873,16 @@ function showCharacterModal(gym, distMeters) {
 }
 
 window.cancelGymCheckIn = () => {
+  _pendingGym = null;
   const o = document.querySelector('.modal-overlay');
   if (o) o.remove();
   const btn = document.getElementById('checkInBtn');
   if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
 };
 
-window.confirmCheckIn = async (charId, npcId, gymName) => {
+window.confirmCheckIn = async (charId, npcId) => {
+  const gymName = _pendingGym ? _pendingGym.name : null;
+  _pendingGym = null;
   const o = document.querySelector('.modal-overlay');
   if (o) o.remove();
   await allowCheckIn(charId, npcId, gymName);
