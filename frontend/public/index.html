@@ -22,7 +22,7 @@
   --bg:#0a0413; --bg2:#13072a; --card:#150b25; --input:#1f1135;
   --border:#ff006e; --gold:#ff006e; --gold2:#00f0ff;
   --magenta:#ff10f0; --purple:#9d4edd;
-  --text:#f5f0ff; --text2:#9b89b3; --solo:#00f0ff;
+  --text:#f5f0ff; --text2:#cdbde6; --solo:#00f0ff;
   --green:#00ff9d; --grid:rgba(255,0,110,0.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -70,7 +70,7 @@ button{
 }
 button:hover:not(:disabled){background-position:100% 0;box-shadow:0 0 30px rgba(255,16,240,0.6), 0 4px 20px rgba(0,0,0,0.4)}
 button:active:not(:disabled){transform:scale(0.97)}
-button:disabled{background:#2a1a3d;color:#6a5a7d;cursor:not-allowed;box-shadow:none;text-shadow:none}
+button:disabled{background:#2a1a3d;color:#a89cc4;cursor:not-allowed;box-shadow:none;text-shadow:none}
 .btn-solo{background:linear-gradient(135deg,var(--gold2) 0%, var(--purple) 100%);box-shadow:0 0 20px rgba(0,240,255,0.4), 0 4px 16px rgba(0,0,0,0.4)}
 .btn-solo:hover:not(:disabled){box-shadow:0 0 30px rgba(0,240,255,0.6), 0 4px 20px rgba(0,0,0,0.4)}
 .btn-build{background:linear-gradient(135deg,var(--gold2) 0%, var(--magenta) 100%);box-shadow:0 0 22px rgba(0,240,255,0.5), 0 4px 16px rgba(0,0,0,0.4)}
@@ -291,7 +291,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 // ===== CONFIG =====
-const APP_VERSION = 'v6.2026-01-tycoon';
+const APP_VERSION = 'v6.2026-01-r2-bright';
 const SCHEMA_VERSION = 1;
 const TEST_FAST_TIME = true;   // 30s = 1 day, 10s = 1 build stage, 1.25s = 1 game-hour
 const TEST_BIG_RADIUS = true;  // 3-mile radius (vs 200m prod)
@@ -304,7 +304,9 @@ const TEST_RADIUS_M = 4828;
 const RADIUS_M = TEST_BIG_RADIUS ? TEST_RADIUS_M : PROD_RADIUS_M;
 const NPC_CAP = 50;
 const NPC_PER_CHECKIN = 5;
-const CASH_PER_NPC_PER_HOUR = 100;
+// V1: NPCs are saved/displayed but don't generate income on their own.
+// Future: businesses (coming v1.x) will employ NPCs to produce cash.
+const CASH_PER_NPC_PER_HOUR = 0;
 
 const PUBLIC_GYMS = [
   { name: "Planet Fitness Wellington", lat: 26.655, lng: -80.227 },
@@ -649,10 +651,14 @@ function renderCurrentScreen() {
 
 function renderCashBar() {
   const rate = (userData.npcs || 0) * CASH_PER_NPC_PER_HOUR;
+  const noBiz = rate === 0;
   return `
     <div class="cash-bar" data-testid="cash-bar">
       <div><div class="cash-label">CASH</div><div class="cash-value" id="cashValue">$${fmtCash(userData.cash || 0)}</div></div>
-      <div style="text-align:right"><div class="cash-label">/HR</div><div class="cash-rate">+$${fmtCash(rate)}</div></div>
+      <div style="text-align:right">
+        <div class="cash-label">/HR</div>
+        <div class="cash-rate">${noBiz ? 'No business yet' : '+$' + fmtCash(rate)}</div>
+      </div>
     </div>
   `;
 }
@@ -815,7 +821,7 @@ function onGymVerified(gym) {
           <div class="reward-icon">${npcMaxed ? '🔒' : '👥'}</div>
           <div class="reward-text">
             <div class="reward-title">+5 NPCs ${npcMaxed ? '(MAXED)' : '(Instant)'}</div>
-            <div class="reward-desc">${npcMaxed ? 'You hit the 50/50 cap. Pick a character build instead.' : `+5 NPCs hired now. +$${5 * CASH_PER_NPC_PER_HOUR}/hr passive cash.`}</div>
+            <div class="reward-desc">${npcMaxed ? 'You hit the 50/50 cap. Pick a character build instead.' : '+5 NPCs hired now. They will earn cash once you open a Business (coming soon).'}</div>
           </div>
         </div>
         <button class="btn-secondary" style="margin-top:12px" onclick="window.cancelReward()" data-testid="reward-cancel">Cancel</button>
