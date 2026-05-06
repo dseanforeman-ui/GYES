@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>GYES - Goal Yield Execution System</title>
+<title>GYES - Gym-Gated Idle Tycoon</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,36 +19,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0413;
-  --bg2:#13072a;
-  --card:#150b25;
-  --input:#1f1135;
-  --border:#ff006e;
-  --gold:#ff006e;
-  --gold2:#00f0ff;
-  --magenta:#ff10f0;
-  --purple:#9d4edd;
-  --text:#f5f0ff;
-  --text2:#9b89b3;
-  --solo:#00f0ff;
-  --green:#00ff9d;
-  --grid:rgba(255,0,110,0.08);
-}
-[data-theme="light"]{
-  --bg:#ffeef7;
-  --bg2:#fce5f0;
-  --card:#fff;
-  --input:#ffe0ec;
-  --text:#1a0a1f;
-  --text2:#7d4d6d;
-  --solo:#0096c7;
-  --grid:rgba(255,0,110,0.04);
+  --bg:#0a0413; --bg2:#13072a; --card:#150b25; --input:#1f1135;
+  --border:#ff006e; --gold:#ff006e; --gold2:#00f0ff;
+  --magenta:#ff10f0; --purple:#9d4edd;
+  --text:#f5f0ff; --text2:#9b89b3; --solo:#00f0ff;
+  --green:#00ff9d; --grid:rgba(255,0,110,0.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior:none}
 body{
-  margin:0;
-  background:var(--bg);
+  margin:0;background:var(--bg);
   background-image:
     linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%),
     linear-gradient(var(--grid) 1px, transparent 1px),
@@ -56,85 +36,34 @@ body{
   background-size: 100% 100%, 40px 40px, 40px 40px;
   background-attachment: fixed;
   color:var(--text);
-  font-family:'Rajdhani','Segoe UI',sans-serif;
-  font-weight:600;
-  transition:background 0.3s;
+  font-family:'Rajdhani','Segoe UI',sans-serif;font-weight:600;
   min-height:100vh;
 }
-.container{max-width:480px;margin:0 auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.container{max-width:480px;margin:0 auto;padding:16px;padding-bottom:96px;padding-top:max(16px,env(safe-area-inset-top))}
 .card{
   background:linear-gradient(160deg, var(--card) 0%, rgba(31,17,53,0.85) 100%);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:14px;
+  border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px;
   box-shadow:0 0 0 1px rgba(255,0,110,0.15), 0 8px 32px rgba(255,0,110,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
-  position:relative;
-  overflow:hidden;
+  position:relative;overflow:hidden;
 }
-.card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg, transparent, var(--gold2), var(--gold), transparent);
-  opacity:0.6;
-}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold2), var(--gold), transparent);opacity:0.6}
 h1{
   font-family:'Audiowide',sans-serif;
   background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  text-align:center;
-  margin:0 0 20px 0;
-  font-size:38px;
-  letter-spacing:6px;
-  filter:drop-shadow(0 0 16px rgba(255,0,110,0.5));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-align:center;margin:0;font-size:32px;letter-spacing:5px;
+  filter:drop-shadow(0 0 14px rgba(255,0,110,0.5));
 }
-.label{font-size:11px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;font-weight:700;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center}
-.mode-tag{
-  background:linear-gradient(135deg,var(--gold),var(--magenta));
-  color:#fff;
-  padding:3px 10px;
-  border-radius:4px;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  box-shadow:0 0 12px rgba(255,0,110,0.5);
-}
-.streak{
-  font-family:'Audiowide',sans-serif;
-  font-size:64px;
-  font-weight:400;
-  color:var(--gold);
-  text-align:center;
-  margin:14px 0;
-  text-shadow:0 0 10px var(--gold), 0 0 25px var(--gold), 0 0 50px rgba(255,0,110,0.5);
-  letter-spacing:2px;
-}
-.streak-solo{
-  font-family:'Audiowide',sans-serif;
-  font-size:64px;
-  font-weight:400;
-  color:var(--solo);
-  text-align:center;
-  margin:14px 0;
-  text-shadow:0 0 10px var(--solo), 0 0 25px var(--solo), 0 0 50px rgba(0,240,255,0.5);
-  letter-spacing:2px;
-}
+.label{font-size:11px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;font-weight:700;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mode-tag{background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1.5px;box-shadow:0 0 12px rgba(255,0,110,0.5)}
+
 button{
-  width:100%;
-  padding:14px;
+  width:100%;padding:14px;
   background:linear-gradient(135deg,var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
-  background-size:200% 100%;
-  color:#fff;
-  border:none;
-  border-radius:8px;
-  font-family:'Rajdhani',sans-serif;
-  font-size:15px;
-  font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  cursor:pointer;
-  margin-top:8px;
+  background-size:200% 100%;color:#fff;border:none;border-radius:8px;
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;margin-top:8px;
   transition:transform 0.15s, background-position 0.4s, box-shadow 0.2s;
   box-shadow:0 0 20px rgba(255,0,110,0.4), 0 4px 16px rgba(0,0,0,0.4);
   text-shadow:0 1px 2px rgba(0,0,0,0.4);
@@ -149,192 +78,205 @@ button:disabled{background:#2a1a3d;color:#6a5a7d;cursor:not-allowed;box-shadow:n
 .btn-secondary{background:var(--input);color:var(--text);border:1px solid var(--border);box-shadow:0 0 10px rgba(255,0,110,0.15)}
 .btn-secondary:hover:not(:disabled){background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.1));box-shadow:0 0 15px rgba(255,0,110,0.3)}
 .btn-small{width:auto;padding:8px 14px;font-size:11px;margin:0;letter-spacing:1.5px}
+
 input{
-  width:100%;
-  padding:12px 14px;
-  background:var(--input);
-  border:1px solid rgba(255,0,110,0.4);
-  border-radius:8px;
-  color:var(--text);
-  font-family:'Rajdhani',sans-serif;
-  font-size:15px;
-  font-weight:600;
-  margin:8px 0;
+  width:100%;padding:12px 14px;background:var(--input);
+  border:1px solid rgba(255,0,110,0.4);border-radius:8px;color:var(--text);
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;margin:8px 0;
   transition:border-color 0.2s, box-shadow 0.2s;
 }
-input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(0,240,255,0.15), inset 0 0 12px rgba(255,0,110,0.08)}
+input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(0,240,255,0.15)}
 input::placeholder{color:var(--text2)}
-.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.header-left h1{margin:0}
-.header-right{display:flex;gap:8px}
-.user-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px 14px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid var(--border);border-radius:10px;box-shadow:0 0 16px rgba(255,0,110,0.15)}
-.avatar-initials{
-  width:40px;height:40px;border-radius:50%;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Audiowide',sans-serif;font-weight:400;font-size:14px;
-  box-shadow:0 0 16px rgba(255,0,110,0.5);
-  letter-spacing:1px;
-  text-shadow:0 1px 3px rgba(0,0,0,0.6);
-}
-.editable-name{flex:1;cursor:pointer;font-weight:700;letter-spacing:1px;font-size:15px}
+
+.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.header-left h1{margin:0;font-size:28px;letter-spacing:4px}
+.header-right{display:flex;gap:6px}
+.user-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 12px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid var(--border);border-radius:10px;box-shadow:0 0 14px rgba(255,0,110,0.15)}
+.avatar-initials{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Audiowide',sans-serif;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,0.6);letter-spacing:1px;box-shadow:0 0 14px rgba(255,0,110,0.4)}
+.editable-name{flex:1;cursor:pointer;font-weight:700;letter-spacing:1px;font-size:14px}
 .editable-name:hover{color:var(--gold2)}
-.logout{width:auto;padding:8px 14px;font-size:11px;background:rgba(255,0,110,0.15);color:var(--text);border:1px solid rgba(255,0,110,0.3);box-shadow:none;letter-spacing:1.5px}
-.offline{background:linear-gradient(135deg,#ff0050,#ff10f0);color:#fff;padding:10px;text-align:center;border-radius:8px;margin-bottom:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px;box-shadow:0 0 16px rgba(255,16,240,0.4)}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;padding:14px 24px;border-radius:8px;font-weight:700;letter-spacing:1.5px;z-index:9999;animation:slideDown 0.3s;box-shadow:0 0 28px rgba(255,16,240,0.6);text-transform:uppercase;font-size:13px}
+.logout{width:auto;padding:6px 12px;font-size:10px;background:rgba(255,0,110,0.15);color:var(--text);border:1px solid rgba(255,0,110,0.3);box-shadow:none;letter-spacing:1.5px;margin:0}
+
+.offline{background:linear-gradient(135deg,#ff0050,#ff10f0);color:#fff;padding:8px;text-align:center;border-radius:8px;margin-bottom:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:11px}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;padding:14px 24px;border-radius:8px;font-weight:700;letter-spacing:1.5px;z-index:9999;animation:slideDown 0.3s;box-shadow:0 0 28px rgba(255,16,240,0.6);text-transform:uppercase;font-size:12px;max-width:90%;text-align:center}
 @keyframes slideDown{from{top:-50px;opacity:0}to{top:20px;opacity:1}}
-.spinner{width:48px;height:48px;margin:100px auto;border:3px solid rgba(255,0,110,0.2);border-top:3px solid var(--gold);border-right:3px solid var(--gold2);border-radius:50%;animation:spin 1s linear infinite;box-shadow:0 0 24px rgba(255,0,110,0.4)}
+.spinner{width:48px;height:48px;margin:100px auto;border:3px solid rgba(255,0,110,0.2);border-top:3px solid var(--gold);border-right:3px solid var(--gold2);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85vh}
-.login-logo{
-  font-family:'Audiowide',sans-serif;
-  font-size:72px;
-  font-weight:400;
-  background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  margin-bottom:8px;
-  letter-spacing:10px;
-  filter:drop-shadow(0 0 24px rgba(255,0,110,0.6));
-}
-.login-tag{font-size:10px;letter-spacing:6px;color:var(--text2);text-transform:uppercase;margin-bottom:48px;font-weight:600}
+
+/* Login */
+.login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85vh;padding-bottom:0}
+.login-logo{font-family:'Audiowide',sans-serif;font-size:64px;background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;letter-spacing:10px;filter:drop-shadow(0 0 22px rgba(255,0,110,0.6))}
+.login-tag{font-size:9px;letter-spacing:5px;color:var(--text2);text-transform:uppercase;margin-bottom:38px;font-weight:600}
 .login-form{width:100%;max-width:340px}
-.build-container{position:relative;width:100%;height:240px;background:linear-gradient(160deg,var(--input),var(--card));border:1px solid rgba(255,0,110,0.2);border-radius:10px;margin:12px 0;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.build-container::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 80%, rgba(255,0,110,0.15), transparent 60%);pointer-events:none}
-.build-part{position:absolute;bottom:0;width:100%;height:auto;animation:dropIn 0.5s ease-out;color:var(--gold2);font-family:'Audiowide',sans-serif;font-size:24px;text-shadow:0 0 16px var(--gold2)}
-.build-reveal{width:100%;height:100%;object-fit:contain;animation:fadeIn 0.8s ease-out;filter:drop-shadow(0 0 16px rgba(255,0,110,0.5));position:relative;z-index:2}
-@keyframes dropIn{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes fadeIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
-.build-empty{text-align:center;color:var(--text2);padding:40px 20px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
-.build-progress{text-align:center;font-family:'Audiowide',sans-serif;font-size:20px;color:var(--gold2);margin:12px 0;letter-spacing:3px;text-shadow:0 0 12px rgba(0,240,255,0.5)}
-.water-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
-.water-bottle{aspect-ratio:1;background:var(--input);border:1px solid rgba(0,240,255,0.3);border-radius:5px;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden}
-.water-bottle:hover{border-color:var(--gold2);box-shadow:0 0 12px rgba(0,240,255,0.4)}
-.water-bottle.filled{background:linear-gradient(180deg,#00f0ff 0%,#0096c7 100%);border-color:#00f0ff;box-shadow:0 0 12px rgba(0,240,255,0.6), inset 0 1px 0 rgba(255,255,255,0.3)}
-.water-bottle.filled::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.4),transparent 40%);pointer-events:none}
-.water-count{text-align:center;font-family:'Audiowide',sans-serif;font-size:28px;color:var(--gold2);margin:8px 0;letter-spacing:2px;text-shadow:0 0 14px rgba(0,240,255,0.5)}
-.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
-.day{aspect-ratio:1;background:var(--input);border:1px solid rgba(255,0,110,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Audiowide',sans-serif;font-size:12px;color:var(--text2);letter-spacing:1px}
-.day-done{background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;border-color:var(--gold);box-shadow:0 0 14px rgba(255,0,110,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4)}
-.chat-box{max-height:300px;overflow-y:auto;background:rgba(10,4,19,0.5);border:1px solid rgba(255,0,110,0.15);border-radius:8px;padding:12px;margin-bottom:8px}
-.chat-box::-webkit-scrollbar{width:6px}
-.chat-box::-webkit-scrollbar-track{background:transparent}
-.chat-box::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--gold2));border-radius:3px}
-.chat-msg{margin-bottom:10px;padding:10px 12px;background:linear-gradient(135deg,var(--card),var(--input));border-radius:8px;border-left:3px solid var(--gold);font-weight:500;font-size:14px}
-.chat-msg:nth-child(even){border-left-color:var(--gold2)}
-.chat-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.chat-initials{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Audiowide',sans-serif;font-size:10px;letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,0.6)}
-.chat-header strong{font-weight:700;letter-spacing:1px;font-size:13px;color:var(--gold2)}
-.chat-input-row{display:flex;gap:8px}
-.chat-input-row input{flex:1;margin:0}
-.chat-input-row button{width:auto;padding:12px 22px;margin:0}
-.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn 0.2s}
-.modal{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:14px;padding:24px;max-width:400px;width:90%;box-shadow:0 0 40px rgba(255,0,110,0.4), 0 20px 60px rgba(0,0,0,0.6);animation:dropIn 0.3s ease-out}
-.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-.build-option-group{display:flex;flex-direction:column;gap:8px}
-.build-option-group button{margin:0}
-.build-label{font-size:10px;text-transform:uppercase;color:var(--gold2);text-align:center;margin-bottom:4px;letter-spacing:2px;font-weight:700}
-.keyin-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at center, var(--bg2) 0%, #000 100%);display:flex;align-items:center;justify-content:center;z-index:99999;overflow:hidden}
-.keyin-overlay::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,0,110,0.06) 1px, transparent 1px),linear-gradient(90deg, rgba(255,0,110,0.06) 1px, transparent 1px);background-size:30px 30px;animation:gridMove 4s linear infinite}
-@keyframes gridMove{from{background-position:0 0}to{background-position:30px 30px}}
-.keyin-content{position:relative;text-align:center;z-index:1}
-.keyin-logo{
-  font-family:'Audiowide',sans-serif;
-  font-size:84px;
-  font-weight:400;
-  background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  letter-spacing:14px;
-  filter:drop-shadow(0 0 24px rgba(255,0,110,0.7));
-  animation:keyIn 2.5s ease-out;
-}
-.keyin-line{width:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--magenta),var(--gold2),transparent);margin:24px auto;animation:lineGrow 2s ease-out 0.5s forwards;box-shadow:0 0 20px rgba(255,0,110,0.6)}
-.keyin-tag{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:8px;color:var(--text2);text-transform:uppercase;animation:fadeIn 1s ease-out 1.2s both;font-weight:600}
-@keyframes keyIn{0%{opacity:0;transform:scale(0.5) rotateX(90deg)}50%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
-@keyframes lineGrow{to{width:240px}}
-.keyin-overlay.fadeout{animation:fadeOutAnim 1s forwards}
-@keyframes fadeOutAnim{to{opacity:0}}
 
-/* Hide emergent badge on small screens for better PWA feel — keep on desktop */
-@media (max-width: 600px){
-  #emergent-badge{display:none !important}
-}
-
-.time-bar{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:10px 14px;margin-bottom:14px;
-  background:linear-gradient(135deg, rgba(255,0,110,0.12), rgba(0,240,255,0.10));
-  border:1px solid rgba(255,0,110,0.3);
-  border-radius:10px;
-  font-family:'Audiowide',sans-serif;font-size:13px;letter-spacing:2px;
-}
+/* Time bar */
+.time-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:12px;background:linear-gradient(135deg, rgba(255,0,110,0.12), rgba(0,240,255,0.10));border:1px solid rgba(255,0,110,0.3);border-radius:10px;font-family:'Audiowide',sans-serif;font-size:11px;letter-spacing:1.5px;gap:6px;flex-wrap:wrap}
 .time-bar .time-now{color:var(--gold2);text-shadow:0 0 10px rgba(0,240,255,0.5)}
-.time-bar .test-badge{
-  background:linear-gradient(135deg,var(--magenta),var(--gold));
-  color:#fff;padding:3px 10px;border-radius:4px;font-size:9px;letter-spacing:2px;
-  box-shadow:0 0 12px rgba(255,16,240,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4);
+.time-bar .test-badge{background:linear-gradient(135deg,var(--magenta),var(--gold));color:#fff;padding:2px 8px;border-radius:4px;font-size:8px;letter-spacing:1.5px;box-shadow:0 0 10px rgba(255,16,240,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4)}
+
+/* Cash bar */
+.cash-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:14px;background:linear-gradient(135deg, rgba(0,240,255,0.15), rgba(255,16,240,0.12));border:1px solid var(--gold2);border-radius:12px;box-shadow:0 0 20px rgba(0,240,255,0.25), inset 0 1px 0 rgba(255,255,255,0.05)}
+.cash-label{font-size:10px;letter-spacing:2.5px;color:var(--gold2);font-family:'Audiowide',sans-serif}
+.cash-value{font-family:'Audiowide',sans-serif;font-size:26px;color:#fff;text-shadow:0 0 12px var(--gold2), 0 0 24px rgba(0,240,255,0.6);letter-spacing:1.5px}
+.cash-rate{font-family:'Audiowide',sans-serif;font-size:11px;color:var(--magenta);text-shadow:0 0 8px var(--magenta);letter-spacing:1.5px}
+
+/* Modal */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn 0.2s;padding:16px}
+.modal{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:14px;padding:22px;max-width:400px;width:100%;box-shadow:0 0 40px rgba(255,0,110,0.4), 0 20px 60px rgba(0,0,0,0.6);animation:dropIn 0.3s ease-out;max-height:85vh;overflow-y:auto}
+.modal h3{font-family:'Audiowide',sans-serif;color:var(--gold2);margin:0 0 14px 0;letter-spacing:2px;font-size:18px;text-align:center;text-shadow:0 0 12px rgba(0,240,255,0.4)}
+@keyframes dropIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* Bottom nav */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-around;align-items:stretch;
+  background:linear-gradient(180deg, rgba(20,8,30,0.92), rgba(10,4,19,1));
+  border-top:1px solid var(--border);
+  padding:8px 0 max(8px, env(safe-area-inset-bottom)) 0;
+  z-index:100;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 -8px 24px rgba(255,0,110,0.2);
 }
-.reset-btn{
-  width:auto;padding:8px 14px;font-size:11px;margin:0;letter-spacing:1.5px;
-  background:rgba(255,0,80,0.2);color:#fff;border:1px solid rgba(255,0,80,0.5);
-  box-shadow:0 0 8px rgba(255,0,80,0.3);
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;padding:6px 4px;margin:0;
+  color:var(--text2);font-size:9px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;cursor:pointer;
+  box-shadow:none;text-shadow:none;border-radius:0;
+  transition:color 0.2s;
 }
-.reset-btn:hover:not(:disabled){background:linear-gradient(135deg,#ff0050,#ff10f0);box-shadow:0 0 16px rgba(255,16,240,0.5)}
-.build-actions{display:flex;gap:8px;align-items:center}
-.build-actions button{margin:0}
-.build-stage-layer{position:absolute;inset:0;width:100%;height:100%;animation:dropIn 0.6s ease-out}
-.modal h3{font-family:'Audiowide',sans-serif;color:var(--gold2);margin:0 0 16px 0;letter-spacing:2px;font-size:18px}
-.modal-actions{display:flex;gap:8px;margin-top:16px}
-.modal-actions button{margin:0}
-.char-section{font-size:10px;text-transform:uppercase;color:var(--gold2);letter-spacing:2.5px;margin:14px 0 8px 0;font-weight:700;text-align:center}
-.char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.char-btn{
-  width:100%;padding:10px 6px;margin:0;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  background:linear-gradient(160deg,var(--input),rgba(255,0,110,0.1));
-  border:1px solid rgba(255,0,110,0.3);
-  color:#fff;border-radius:8px;cursor:pointer;
-  font-size:10px;letter-spacing:1px;font-weight:700;text-transform:uppercase;
-  box-shadow:none;text-shadow:none;transition:all 0.2s;
-}
-.char-btn:hover{border-color:var(--gold);background:linear-gradient(160deg,rgba(255,0,110,0.2),rgba(0,240,255,0.1));box-shadow:0 0 14px rgba(255,0,110,0.4);transform:translateY(-2px)}
-.char-btn.npc-btn{border-color:rgba(0,240,255,0.3)}
-.char-btn.npc-btn:hover{border-color:var(--gold2);box-shadow:0 0 14px rgba(0,240,255,0.4)}
-.char-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:24px;filter:drop-shadow(0 0 8px rgba(255,0,110,0.5))}
-.char-icon svg{width:100%;height:100%}
-.gym-banner{
-  display:flex;align-items:center;gap:10px;
-  padding:10px 14px;margin:-6px 0 12px 0;
-  background:linear-gradient(135deg, rgba(0,240,255,0.15), rgba(255,0,110,0.1));
-  border:1px solid rgba(0,240,255,0.4);
-  border-radius:8px;font-size:12px;letter-spacing:1.5px;font-weight:700;
-}
-.gym-banner .pin{font-size:16px}
-.gym-banner .gym-name{color:var(--gold2);text-shadow:0 0 8px rgba(0,240,255,0.4)}
-.locating{
-  text-align:center;font-family:'Audiowide',sans-serif;color:var(--gold2);
-  letter-spacing:2px;padding:12px;font-size:12px;
-  text-shadow:0 0 10px rgba(0,240,255,0.5);
-  animation:pulse 1.5s ease-in-out infinite;
-}
-@keyframes pulse{0%,100%{opacity:0.6}50%{opacity:1}}
+.nav-btn:hover{background:none;box-shadow:none}
+.nav-btn.active{color:var(--gold)}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 8px var(--gold))}
+.nav-icon{font-size:20px;line-height:1}
+
+/* Stats */
+.stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,0,110,0.1);font-size:14px}
+.stat-row:last-child{border-bottom:none}
+.stat-row .stat-val{color:var(--gold2);font-family:'Audiowide',sans-serif;font-size:15px;letter-spacing:1px}
+
+/* Build queue */
+.build-queue-card{border-color:var(--gold2);box-shadow:0 0 0 1px rgba(0,240,255,0.25), 0 8px 32px rgba(0,240,255,0.2)}
+.build-queue-card::before{background:linear-gradient(90deg, transparent, var(--magenta), var(--gold2), transparent)}
+.build-name{font-family:'Audiowide',sans-serif;font-size:18px;color:var(--gold2);text-align:center;letter-spacing:3px;margin:6px 0;text-shadow:0 0 10px rgba(0,240,255,0.5)}
+.build-portrait{display:flex;justify-content:center;margin:12px 0}
+.char-portrait-wrap{position:relative;width:160px;height:240px;background:linear-gradient(180deg,rgba(255,0,110,0.06),rgba(0,240,255,0.04));border:1px solid rgba(255,0,110,0.3);border-radius:10px;overflow:hidden;box-shadow:0 0 20px rgba(255,0,110,0.2)}
+.char-portrait-svg{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.char-portrait-svg svg{width:100%;height:100%}
+.char-portrait-mask{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg, rgba(10,4,19,0.7) 0%, var(--bg) 30%, var(--bg) 100%);border-top:2px solid var(--gold);box-shadow:0 -4px 16px rgba(255,0,110,0.5);transition:height 0.6s ease-out}
+.char-portrait-mask::before{content:'';position:absolute;top:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--magenta),var(--gold),transparent);animation:scan 2s ease-in-out infinite}
+@keyframes scan{0%,100%{opacity:0.4}50%{opacity:1}}
+.build-stage-label{text-align:center;color:var(--magenta);font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;margin:8px 0;text-shadow:0 0 8px rgba(255,16,240,0.5);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.7}50%{opacity:1}}
+.build-progress-bar{width:100%;height:8px;background:rgba(255,0,110,0.1);border-radius:4px;overflow:hidden;margin:8px 0;border:1px solid rgba(255,0,110,0.2)}
+.build-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--magenta),var(--gold2));box-shadow:0 0 12px rgba(0,240,255,0.6);transition:width 0.5s ease-out;border-radius:4px}
+.build-progress{text-align:center;font-family:'Audiowide',sans-serif;font-size:14px;color:var(--gold2);letter-spacing:3px;text-shadow:0 0 10px rgba(0,240,255,0.4)}
+.build-eta{text-align:center;font-size:10px;color:var(--text2);letter-spacing:2px;margin-top:4px}
+
+/* World canvas */
+.world-stage{position:relative;width:100%;height:340px;background:linear-gradient(180deg, var(--bg2) 0%, var(--bg) 50%, #2a0a1f 100%);border:1px solid var(--gold);border-radius:12px;overflow:hidden;margin-bottom:14px;box-shadow:0 0 24px rgba(255,0,110,0.25)}
+.world-stage::before{content:'';position:absolute;left:0;right:0;top:55%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--magenta),var(--gold2),transparent);box-shadow:0 0 16px rgba(255,16,240,0.6)}
+.world-stage::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background-image:linear-gradient(rgba(255,0,110,0.18) 1px,transparent 1px);background-size:100% 14px;opacity:0.7;animation:gridPulse 4s ease-in-out infinite}
+@keyframes gridPulse{0%,100%{opacity:0.4}50%{opacity:0.8}}
+.world-sun{position:absolute;left:50%;top:30%;width:140px;height:140px;transform:translate(-50%,-50%);background:radial-gradient(circle, var(--magenta) 0%, var(--gold) 50%, transparent 70%);border-radius:50%;filter:blur(2px);opacity:0.7;z-index:1}
+.world-character{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:140px;height:200px;z-index:3;animation:idleBob 3s ease-in-out infinite}
+.world-character svg{width:100%;height:100%;filter:drop-shadow(0 0 16px rgba(255,0,110,0.6))}
+@keyframes idleBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+.world-npcs{position:absolute;left:0;right:0;bottom:6%;height:30px;z-index:2;pointer-events:none}
+.world-npc{position:absolute;bottom:0;width:6px;height:14px;background:linear-gradient(180deg,var(--gold2),var(--purple));border-radius:2px;box-shadow:0 0 6px rgba(0,240,255,0.6);animation:walkRight var(--dur,8s) linear infinite;animation-delay:var(--delay,0s)}
+.world-npc.left{animation-name:walkLeft}
+@keyframes walkRight{0%{left:-12px}100%{left:calc(100% + 12px)}}
+@keyframes walkLeft{0%{right:-12px;left:auto}100%{right:calc(100% + 12px);left:auto}}
+.world-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.world-stat{padding:10px 12px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(0,240,255,0.3);border-radius:10px;text-align:center}
+.world-stat .v{font-family:'Audiowide',sans-serif;color:var(--gold2);font-size:18px;letter-spacing:1px;text-shadow:0 0 8px rgba(0,240,255,0.4)}
+.world-stat .l{font-size:9px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:2px}
+
+/* Shop */
+.shop-tabs{display:flex;gap:8px;margin-bottom:14px}
+.shop-tab{flex:1;padding:10px;background:var(--input);border:1px solid rgba(255,0,110,0.3);color:var(--text2);font-family:'Audiowide',sans-serif;font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:8px;text-transform:uppercase;text-align:center;box-shadow:none;text-shadow:none;margin:0}
+.shop-tab.active{background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;border-color:var(--gold);box-shadow:0 0 16px rgba(255,0,110,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4)}
+.shop-item{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.25);border-radius:10px}
+.shop-item-icon{width:54px;height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.1));border-radius:10px;border:1px solid rgba(255,0,110,0.3)}
+.shop-item-info{flex:1}
+.shop-item-name{font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:1.5px;color:#fff;margin-bottom:2px}
+.shop-item-desc{font-size:11px;color:var(--text2);letter-spacing:0.5px;line-height:1.3}
+.shop-item-price{font-family:'Audiowide',sans-serif;color:var(--gold2);font-size:13px;letter-spacing:1px;margin-top:4px;text-shadow:0 0 8px rgba(0,240,255,0.4)}
+.shop-item button{width:auto;padding:10px 16px;font-size:11px;margin:0;flex-shrink:0;letter-spacing:1.5px}
+.coming-soon-tag{background:rgba(255,0,80,0.2);color:#ff6b9d;padding:3px 8px;border-radius:4px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;display:inline-block;margin-left:6px}
+
+/* Portfolio */
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.port-char{background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all 0.2s}
+.port-char:hover{border-color:var(--gold2);box-shadow:0 0 14px rgba(0,240,255,0.3);transform:translateY(-2px)}
+.port-char.active{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.08));box-shadow:0 0 20px rgba(255,0,110,0.4)}
+.port-char-svg{width:100%;height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.port-char-svg svg{width:auto;height:100%;filter:drop-shadow(0 0 8px rgba(255,0,110,0.4))}
+.port-char-name{font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold2);margin-bottom:4px}
+.port-char-equipped{font-size:9px;color:var(--gold);letter-spacing:1.5px;background:rgba(255,0,110,0.15);padding:2px 6px;border-radius:3px;display:inline-block}
+
+/* Leaderboard */
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.2);border-radius:8px}
+.lb-row.me{border-color:var(--gold2);background:linear-gradient(135deg,rgba(0,240,255,0.12),rgba(255,0,110,0.08));box-shadow:0 0 14px rgba(0,240,255,0.3)}
+.lb-rank{font-family:'Audiowide',sans-serif;width:32px;text-align:center;color:var(--gold);font-size:14px;letter-spacing:1px}
+.lb-rank.top1{color:#ffd700;text-shadow:0 0 10px #ffd700}
+.lb-rank.top2{color:#c0c0c0;text-shadow:0 0 8px #c0c0c0}
+.lb-rank.top3{color:#cd7f32;text-shadow:0 0 8px #cd7f32}
+.lb-name{flex:1;font-weight:700;letter-spacing:0.5px;font-size:13px}
+.lb-cash{font-family:'Audiowide',sans-serif;color:var(--gold2);font-size:13px;letter-spacing:1px}
+
+/* Reward picker */
+.reward-option{padding:14px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:12px}
+.reward-option:hover:not(.disabled){border-color:var(--gold);box-shadow:0 0 18px rgba(255,0,110,0.4);transform:translateY(-2px)}
+.reward-option.npc{border-color:rgba(0,240,255,0.4)}
+.reward-option.npc:hover:not(.disabled){border-color:var(--gold2);box-shadow:0 0 18px rgba(0,240,255,0.4)}
+.reward-option.disabled{opacity:0.4;cursor:not-allowed}
+.reward-icon{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,0,110,0.1);border-radius:10px;flex-shrink:0}
+.reward-text{flex:1}
+.reward-title{font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:1.5px;color:#fff;margin-bottom:2px}
+.reward-desc{font-size:11px;color:var(--text2);line-height:1.3}
+
+/* Char picker grid */
+.char-pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.char-pick{padding:10px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;cursor:pointer;text-align:center;transition:all 0.2s}
+.char-pick:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(255,0,110,0.4);transform:translateY(-2px)}
+.char-pick-svg{width:100%;height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.char-pick-svg svg{width:auto;height:100%;filter:drop-shadow(0 0 8px rgba(255,0,110,0.4))}
+.char-pick-name{font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold2)}
+
+/* Build complete celebration */
+.celebrate-overlay{position:fixed;inset:0;background:radial-gradient(circle at center, var(--bg2), #000);display:flex;align-items:center;justify-content:center;z-index:99999;animation:fadeIn 0.4s}
+.celebrate-content{text-align:center;animation:dropIn 0.6s ease-out}
+.celebrate-title{font-family:'Audiowide',sans-serif;font-size:36px;background:linear-gradient(135deg,var(--gold),var(--magenta),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;filter:drop-shadow(0 0 20px var(--gold));margin-bottom:8px}
+.celebrate-sub{font-size:11px;letter-spacing:4px;color:var(--gold2);text-transform:uppercase;margin-bottom:24px}
+.celebrate-portrait{width:200px;height:300px;margin:0 auto 20px}
+.celebrate-portrait svg{width:100%;height:100%;filter:drop-shadow(0 0 30px rgba(255,0,110,0.8))}
+.celebrate-actions{display:flex;gap:10px;max-width:340px;margin:0 auto}
+.confetti{position:absolute;width:8px;height:8px;background:var(--gold);animation:confettiFall 3s linear infinite}
+@keyframes confettiFall{0%{transform:translateY(-20vh) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* GPS help */
+.gps-list-btn{width:100%;text-align:left;padding:10px 14px;font-size:11px;margin:0 0 6px 0;letter-spacing:1px}
+
+/* Empty state */
+.empty-state{text-align:center;padding:30px 20px;color:var(--text2);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+
+/* Premium tag */
+.premium-tag{background:linear-gradient(135deg,#ffd700,#ff006e);color:#0a0413;padding:2px 8px;border-radius:4px;font-size:9px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase;margin-left:6px;display:inline-block}
+
+@media (max-width: 600px){#emergent-badge{display:none !important}}
 </style>
 </head>
 <body>
 <noscript>You need to enable JavaScript to run this app.</noscript>
 <div id="root"></div>
-<div class="container">
-  <div id="app"><div class="spinner"></div></div>
-</div>
+<div class="container"><div id="app"><div class="spinner"></div></div></div>
+<nav id="bottomNav" class="bottom-nav" style="display:none"></nav>
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyA141cPBFnExeSeZ2ITbJaRr68yPVkcib4",
@@ -344,29 +286,26 @@ const firebaseConfig = {
   messagingSenderId: "353680555280",
   appId: "1:353680555280:web:12812e9a3800d092937995"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let currentUser = null;
-let userData = null;
-let mode = 'build';
-let theme = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', theme);
-
-// ===== TEST FLAGS — flip BOTH to false before App Store submit =====
-const APP_VERSION = 'v5.2026-01-r7-no-char';
-const TEST_FAST_TIME = true;   // 30 seconds = 1 day (vs 24-hour cooldown)
-const TEST_BIG_RADIUS = true;  // 3-mile gym radius (vs 200m prod)
+// ===== CONFIG =====
+const APP_VERSION = 'v6.2026-01-tycoon';
+const SCHEMA_VERSION = 1;
+const TEST_FAST_TIME = true;   // 30s = 1 day, 10s = 1 build stage, 1.25s = 1 game-hour
+const TEST_BIG_RADIUS = true;  // 3-mile radius (vs 200m prod)
 
 const DAY_MS = TEST_FAST_TIME ? 30 * 1000 : 24 * 60 * 60 * 1000;
-const PROD_RADIUS_METERS = 200;
-const TEST_RADIUS_METERS = 4828; // ~3 miles
-const RADIUS_METERS = TEST_BIG_RADIUS ? TEST_RADIUS_METERS : PROD_RADIUS_METERS;
-const BUILD_TOTAL = 3; // 3 days to complete a build
+const BUILD_STAGE_MS = TEST_FAST_TIME ? 10 * 1000 : 60 * 60 * 1000;
+const INCOME_TICK_MS = TEST_FAST_TIME ? 1250 : 60 * 60 * 1000;
+const PROD_RADIUS_M = 200;
+const TEST_RADIUS_M = 4828;
+const RADIUS_M = TEST_BIG_RADIUS ? TEST_RADIUS_M : PROD_RADIUS_M;
+const NPC_CAP = 50;
+const NPC_PER_CHECKIN = 5;
+const CASH_PER_NPC_PER_HOUR = 100;
 
-// Public gyms — only these locations qualify for check-in
 const PUBLIC_GYMS = [
   { name: "Planet Fitness Wellington", lat: 26.655, lng: -80.227 },
   { name: "LA Fitness Royal Palm",    lat: 26.812, lng: -80.120 },
@@ -375,43 +314,54 @@ const PUBLIC_GYMS = [
   { name: "Gold's Gym",               lat: 40.713, lng: -74.006 }
 ];
 
-// Characters & NPCs — picked at the moment of check-in
-const CHARACTERS = [
-  { id: 'trainer', name: 'Trainer', svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="30" cy="14" r="8" fill="url(#g1)"/><path d="M14 38 L46 38 L46 52 L14 52 Z M10 30 L20 30 L20 44 L10 44 Z M40 30 L50 30 L50 44 L40 44 Z" fill="url(#g1)"/></svg>` },
-  { id: 'fighter', name: 'Fighter', svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#00f0ff"/></linearGradient></defs><circle cx="30" cy="12" r="7" fill="url(#g2)"/><path d="M18 22 L42 22 L40 44 L20 44 Z" fill="url(#g2)"/><circle cx="10" cy="32" r="7" fill="#ff006e" stroke="#fff" stroke-width="1.5"/><circle cx="50" cy="32" r="7" fill="#ff006e" stroke="#fff" stroke-width="1.5"/></svg>` },
-  { id: 'racer',   name: 'Racer',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="34" cy="12" r="6" fill="url(#g3)"/><path d="M22 22 L38 22 L46 34 L40 38 L34 28 L30 38 L36 50 L30 52 L22 38 L18 30 Z" fill="url(#g3)"/><line x1="6" y1="20" x2="20" y2="22" stroke="#ff10f0" stroke-width="2" opacity="0.7"/><line x1="6" y1="26" x2="18" y2="28" stroke="#00f0ff" stroke-width="2" opacity="0.5"/></svg>` },
-  { id: 'lifter',  name: 'Lifter',  svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff10f0"/><stop offset="1" stop-color="#ff006e"/></linearGradient></defs><circle cx="30" cy="22" r="6" fill="url(#g4)"/><rect x="20" y="28" width="20" height="14" fill="url(#g4)"/><rect x="14" y="32" width="6" height="8" fill="url(#g4)"/><rect x="40" y="32" width="6" height="8" fill="url(#g4)"/><rect x="6" y="8" width="48" height="6" rx="2" fill="#fff"/><rect x="2" y="4" width="6" height="14" rx="1" fill="#ff006e"/><rect x="52" y="4" width="6" height="14" rx="1" fill="#ff006e"/></svg>` }
+// SVG character silhouettes — placeholder Miami Vice style. User will swap these for real PNGs later.
+function svgRookie() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="100" cy="40" r="26" fill="url(#rk)"/><rect x="80" y="35" width="40" height="10" fill="#0a0413" rx="2"/><path d="M70 70 L130 70 L138 110 L130 160 L70 160 L62 110 Z" fill="url(#rk)"/><rect x="60" y="100" width="14" height="60" rx="4" fill="url(#rk)"/><rect x="126" y="100" width="14" height="60" rx="4" fill="url(#rk)"/><rect x="74" y="160" width="22" height="80" fill="url(#rk)"/><rect x="104" y="160" width="22" height="80" fill="url(#rk)"/><rect x="68" y="240" width="34" height="14" rx="3" fill="#0a0413"/><rect x="98" y="240" width="34" height="14" rx="3" fill="#0a0413"/></svg>`; }
+
+function svgTank() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#9d4edd"/></linearGradient></defs><circle cx="100" cy="38" r="28" fill="url(#tk)"/><path d="M60 70 L140 70 L156 116 L150 168 L50 168 L44 116 Z" fill="url(#tk)"/><ellipse cx="42" cy="120" rx="18" ry="40" fill="url(#tk)"/><ellipse cx="158" cy="120" rx="18" ry="40" fill="url(#tk)"/><circle cx="38" cy="170" r="14" fill="url(#tk)"/><circle cx="162" cy="170" r="14" fill="url(#tk)"/><rect x="68" y="168" width="28" height="80" fill="url(#tk)"/><rect x="104" y="168" width="28" height="80" fill="url(#tk)"/><path d="M75 140 Q100 152 125 140" stroke="#0a0413" stroke-width="2" fill="none"/><rect x="62" y="248" width="38" height="16" rx="3" fill="#0a0413"/><rect x="100" y="248" width="38" height="16" rx="3" fill="#0a0413"/></svg>`; }
+
+function svgShredder() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="100" cy="38" r="24" fill="url(#sh)"/><path d="M75 65 L125 65 L138 105 L130 165 L70 165 L62 105 Z" fill="url(#sh)"/><rect x="58" y="95" width="12" height="60" rx="4" fill="url(#sh)" transform="rotate(-8 64 125)"/><rect x="130" y="95" width="12" height="60" rx="4" fill="url(#sh)" transform="rotate(8 136 125)"/><line x1="100" y1="105" x2="100" y2="165" stroke="#0a0413" stroke-width="2"/><line x1="80" y1="120" x2="120" y2="120" stroke="#0a0413" stroke-width="1.5"/><line x1="80" y1="135" x2="120" y2="135" stroke="#0a0413" stroke-width="1.5"/><line x1="80" y1="150" x2="120" y2="150" stroke="#0a0413" stroke-width="1.5"/><rect x="76" y="165" width="22" height="80" fill="url(#sh)"/><rect x="102" y="165" width="22" height="80" fill="url(#sh)"/><rect x="70" y="245" width="34" height="14" rx="3" fill="#0a0413"/><rect x="100" y="245" width="34" height="14" rx="3" fill="#0a0413"/></svg>`; }
+
+function svgPrince() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd700"/><stop offset="0.5" stop-color="#ff006e"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><polygon points="80,18 90,8 100,18 110,8 120,18 116,30 84,30" fill="#ffd700"/><circle cx="100" cy="42" r="24" fill="url(#pr)"/><path d="M70 70 L130 70 L142 112 L132 165 L68 165 L58 112 Z" fill="url(#pr)"/><rect x="56" y="100" width="14" height="64" rx="4" fill="url(#pr)"/><rect x="130" y="100" width="14" height="64" rx="4" fill="url(#pr)"/><circle cx="100" cy="100" r="6" fill="#ffd700"/><circle cx="100" cy="118" r="5" fill="#ffd700"/><circle cx="100" cy="135" r="4" fill="#ffd700"/><rect x="74" y="165" width="22" height="80" fill="url(#pr)"/><rect x="104" y="165" width="22" height="80" fill="url(#pr)"/><rect x="68" y="245" width="34" height="14" rx="3" fill="#ffd700"/><rect x="98" y="245" width="34" height="14" rx="3" fill="#ffd700"/></svg>`; }
+
+const CHARACTERS = {
+  rookie:   { name: 'Rookie',   tier: 'free',    svg: svgRookie },
+  tank:     { name: 'Tank',     tier: 'free',    svg: svgTank },
+  shredder: { name: 'Shredder', tier: 'free',    svg: svgShredder },
+  prince:   { name: 'Prince',   tier: 'premium', svg: svgPrince, price: 9.99 }
+};
+
+const COSMETICS = [
+  { id: 'chain',  name: 'Gold Chain',   icon: '⛓️', cost: 50000,  type: 'chains',  desc: 'Apply to active character' },
+  { id: 'tattoo', name: 'Tribal Tattoo',icon: '🎨', cost: 25000,  type: 'tattoos', desc: 'Apply to active character' },
+  { id: 'poses',  name: 'Pose Pack',    icon: '🤸', cost: 100000, type: 'poses',   desc: 'Unlocks 3 idle anims' },
+  { id: 'bench',  name: 'Gym Bench',    icon: '🏋️', cost: 75000,  type: 'props',   desc: 'Adds bench to Base World' }
 ];
 
-const NPCS = [
-  { id: 'coach',   name: 'Coach',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="14" r="7" fill="#00f0ff"/><path d="M18 24 L42 24 L42 48 L18 48 Z" fill="#00f0ff"/><rect x="22" y="30" width="16" height="14" fill="#0a0413" rx="1"/><line x1="24" y1="34" x2="36" y2="34" stroke="#00f0ff" stroke-width="1.5"/><line x1="24" y1="38" x2="36" y2="38" stroke="#00f0ff" stroke-width="1.5"/><line x1="24" y1="42" x2="32" y2="42" stroke="#00f0ff" stroke-width="1.5"/></svg>` },
-  { id: 'spotter', name: 'Spotter', svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="20" r="7" fill="#00f0ff"/><path d="M20 30 L40 30 L40 52 L20 52 Z" fill="#00f0ff"/><path d="M14 22 L20 32 L20 18 Z" fill="#00f0ff"/><path d="M46 22 L40 32 L40 18 Z" fill="#00f0ff"/><circle cx="12" cy="14" r="4" fill="#ff006e"/><circle cx="48" cy="14" r="4" fill="#ff006e"/></svg>` },
-  { id: 'rival',   name: 'Rival',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><polygon points="30,4 36,18 50,20 40,30 44,46 30,38 16,46 20,30 10,20 24,18" fill="#00f0ff" stroke="#ff006e" stroke-width="1.5"/><circle cx="24" cy="22" r="2" fill="#ff006e"/><circle cx="36" cy="22" r="2" fill="#ff006e"/></svg>` },
-  { id: 'squad',   name: 'Squad',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="20" r="6" fill="#00f0ff"/><circle cx="46" cy="20" r="6" fill="#00f0ff"/><circle cx="30" cy="14" r="7" fill="#ff006e"/><path d="M4 30 L24 30 L22 50 L6 50 Z" fill="#00f0ff"/><path d="M36 30 L56 30 L54 50 L38 50 Z" fill="#00f0ff"/><path d="M20 24 L40 24 L42 50 L18 50 Z" fill="#ff006e"/></svg>` }
-];
+// ===== STATE =====
+let currentUser = null;
+let userData = null;
+let currentScreen = 'gym'; // gym | shop | world | portfolio | board
+let currentShopTab = 'drip'; // drip | premium
+let timeTickInterval = null;
+let buildTickInterval = null;
+let lastSeenDayKey = null;
+let theme = localStorage.getItem('theme') || 'dark';
+let _pendingGym = null;
 
-// Haversine distance in meters between two lat/lng points
-function getDistanceMeters(lat1, lon1, lat2, lon2) {
+// ===== HELPERS =====
+function haversine(lat1, lon1, lat2, lon2) {
   const R = 6371e3;
-  const φ1 = lat1 * Math.PI/180;
-  const φ2 = lat2 * Math.PI/180;
-  const Δφ = (lat2-lat1) * Math.PI/180;
-  const Δλ = (lon2-lon1) * Math.PI/180;
-  const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
-            Math.cos(φ1) * Math.cos(φ2) *
-            Math.sin(Δλ/2) * Math.sin(Δλ/2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-  return R * c;
+  const φ1 = lat1 * Math.PI/180, φ2 = lat2 * Math.PI/180;
+  const Δφ = (lat2-lat1) * Math.PI/180, Δλ = (lon2-lon1) * Math.PI/180;
+  const a = Math.sin(Δφ/2)**2 + Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
 
-// Returns a unique key per "day" (per 30s in TEST_FAST_TIME, per calendar day otherwise)
-function getDayKey(date) {
-  const d = date || new Date();
-  if (TEST_FAST_TIME) return 'b' + Math.floor(d.getTime() / DAY_MS);
-  return d.toDateString();
+function getDayKey(d) {
+  const t = (d instanceof Date ? d : (typeof d === 'number' ? new Date(d) : new Date())).getTime();
+  return Math.floor(t / DAY_MS);
 }
 
-// Live EST time string e.g., "1/14/26: 5:53PM EST"
 function formatTimeEST(date) {
   const d = date || new Date();
   try {
@@ -420,153 +370,37 @@ function formatTimeEST(date) {
       month: 'numeric', day: 'numeric', year: '2-digit',
       hour: 'numeric', minute: '2-digit', hour12: true
     });
-    const parts = {};
-    fmt.formatToParts(d).forEach(p => parts[p.type] = p.value);
-    const date_s = `${parts.month}/${parts.day}/${parts.year}`;
-    const time_s = `${parts.hour}:${parts.minute}${parts.dayPeriod.toUpperCase()}`;
-    return `${date_s}: ${time_s} EST`;
-  } catch (e) {
-    return d.toLocaleString();
-  }
+    const p = {};
+    fmt.formatToParts(d).forEach(x => p[x.type] = x.value);
+    return `${p.month}/${p.day}/${p.year}: ${p.hour}:${p.minute}${p.dayPeriod.toUpperCase()} EST`;
+  } catch(e){ return d.toLocaleString(); }
 }
 
-// ===== Progressive build SVGs — each stage reveals one more part =====
-// Returns a data: URL with parts 1..stage rendered (stage 1, 2, or 3)
-function getBuildSVG(type, stage) {
-  if (stage < 1) return null;
-  const defs = `<defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13072a"/><stop offset="1" stop-color="#0a0413"/></linearGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="0.5" stop-color="#ff10f0"/><stop offset="1" stop-color="#00f0ff"/></linearGradient>
-    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff10f0"/><stop offset="0.5" stop-color="#ff006e"/><stop offset="1" stop-color="#ffaa00"/></linearGradient>
-    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb8"/><stop offset="1" stop-color="#ff006e"/></linearGradient>
-  </defs>`;
-  const bg = `<rect fill="url(#bg)" width="400" height="240"/>`;
-  // Always show the horizon scene as backdrop
-  const horizon = `<circle cx="200" cy="180" r="60" fill="url(#sun)" opacity="0.7"/>
-    <line x1="0" y1="190" x2="400" y2="190" stroke="#ff006e" stroke-width="1" opacity="0.4"/>
-    <line x1="0" y1="200" x2="400" y2="200" stroke="#ff006e" stroke-width="1" opacity="0.35"/>
-    <line x1="0" y1="212" x2="400" y2="212" stroke="#ff006e" stroke-width="1" opacity="0.3"/>
-    <line x1="0" y1="225" x2="400" y2="225" stroke="#ff006e" stroke-width="1" opacity="0.25"/>`;
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getInitials(n){if(!n)return'??';return n.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2)}
+function fmtCash(n){if(n>=1e9)return (n/1e9).toFixed(1)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return Math.floor(n).toString()}
+function isInIframe(){try{return window.self!==window.top}catch(e){return true}}
 
-  let parts = '';
-
-  if (type === 'car') {
-    // Discriminate fast vs moto via userData.build
-    const isMoto = userData && userData.build === 'moto';
-    if (!isMoto) {
-      // Fast car: 1=wheels, 2=chassis+body, 3=cockpit/details/headlights
-      if (stage >= 1) parts += `<g transform="translate(50,100)">
-        <ellipse cx="70" cy="90" rx="36" ry="28" fill="#0a0413" stroke="#ff006e" stroke-width="2"/>
-        <ellipse cx="70" cy="90" rx="20" ry="14" fill="#00f0ff" opacity="0.5"/>
-        <ellipse cx="230" cy="90" rx="36" ry="28" fill="#0a0413" stroke="#ff006e" stroke-width="2"/>
-        <ellipse cx="230" cy="90" rx="20" ry="14" fill="#00f0ff" opacity="0.5"/>
-      </g>`;
-      if (stage >= 2) parts += `<g transform="translate(50,100)">
-        <rect x="0" y="40" width="300" height="50" fill="url(#body)" rx="6"/>
-        <polygon points="0,40 80,5 220,5 300,40" fill="url(#body)" opacity="0.92"/>
-      </g>`;
-      if (stage >= 3) parts += `<g transform="translate(50,100)">
-        <rect x="90" y="12" width="120" height="30" fill="#0a0413" rx="3" opacity="0.75"/>
-        <rect x="95" y="16" width="110" height="22" fill="#00f0ff" opacity="0.25" rx="2"/>
-        <circle cx="295" cy="55" r="7" fill="#fff"/>
-        <circle cx="288" cy="68" r="5" fill="#fff" opacity="0.85"/>
-        <circle cx="5" cy="60" r="5" fill="#ff10f0" opacity="0.9"/>
-        <rect x="60" y="38" width="180" height="3" fill="#fff" opacity="0.5"/>
-      </g>`;
-    } else {
-      // Motorcycle: 1=wheels, 2=frame, 3=handlebars+seat
-      if (stage >= 1) parts += `<g transform="translate(60,110)">
-        <circle cx="60" cy="90" r="38" fill="#0a0413" stroke="#ff006e" stroke-width="3"/>
-        <circle cx="60" cy="90" r="14" fill="#00f0ff" opacity="0.6"/>
-        <circle cx="220" cy="90" r="38" fill="#0a0413" stroke="#ff006e" stroke-width="3"/>
-        <circle cx="220" cy="90" r="14" fill="#00f0ff" opacity="0.6"/>
-      </g>`;
-      if (stage >= 2) parts += `<g transform="translate(60,110)">
-        <polygon points="60,90 140,30 220,90 180,90 140,55 100,90" fill="url(#body)"/>
-        <rect x="100" y="55" width="80" height="20" fill="url(#body)" rx="4"/>
-      </g>`;
-      if (stage >= 3) parts += `<g transform="translate(60,110)">
-        <rect x="135" y="20" width="20" height="30" fill="#ff006e"/>
-        <rect x="115" y="15" width="60" height="6" fill="#fff" rx="3"/>
-        <rect x="100" y="60" width="80" height="14" fill="#0a0413" rx="3"/>
-        <circle cx="240" cy="50" r="6" fill="#ff10f0"/>
-      </g>`;
-    }
-  } else if (type === 'body') {
-    const isSixpack = userData && userData.build === 'sixpack';
-    // Common torso outline
-    if (!isSixpack) {
-      // Muscle: 1=torso, 2=shoulders/arms, 3=chest/neck/head
-      if (stage >= 1) parts += `<g transform="translate(140,40)">
-        <path d="M30 40 L90 40 L100 100 L100 160 L20 160 L20 100 Z" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-      </g>`;
-      if (stage >= 2) parts += `<g transform="translate(140,40)">
-        <ellipse cx="15" cy="70" rx="22" ry="40" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-        <ellipse cx="105" cy="70" rx="22" ry="40" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-        <ellipse cx="10" cy="125" rx="16" ry="35" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-        <ellipse cx="110" cy="125" rx="16" ry="35" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-      </g>`;
-      if (stage >= 3) parts += `<g transform="translate(140,40)">
-        <circle cx="60" cy="20" r="22" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-        <rect x="50" y="38" width="20" height="10" fill="url(#skin)"/>
-        <path d="M40 60 Q60 70 80 60" fill="none" stroke="#ff006e" stroke-width="2"/>
-        <path d="M30 90 Q60 100 90 90" fill="none" stroke="#ff10f0" stroke-width="2" opacity="0.7"/>
-      </g>`;
-    } else {
-      // Sixpack: 1=torso outline, 2=chest, 3=six-pack abs
-      if (stage >= 1) parts += `<g transform="translate(140,40)">
-        <path d="M30 30 L90 30 L100 100 L100 170 L20 170 L20 100 Z" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-        <circle cx="60" cy="14" r="18" fill="url(#skin)" stroke="#ff006e" stroke-width="2"/>
-      </g>`;
-      if (stage >= 2) parts += `<g transform="translate(140,40)" stroke="#ff006e" stroke-width="2" fill="none">
-        <path d="M25 55 Q60 75 95 55"/>
-        <path d="M30 75 Q60 85 90 75"/>
-        <line x1="60" y1="55" x2="60" y2="100"/>
-      </g>`;
-      if (stage >= 3) parts += `<g transform="translate(140,40)" stroke="#ff10f0" stroke-width="2" fill="none">
-        <rect x="40" y="100" width="40" height="18" rx="3"/>
-        <rect x="40" y="120" width="40" height="18" rx="3"/>
-        <rect x="40" y="140" width="40" height="18" rx="3"/>
-        <line x1="60" y1="100" x2="60" y2="158"/>
-      </g>`;
-    }
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">${defs}${bg}${horizon}${parts}</svg>`;
-  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+function getWeekStart(date){
+  const d = date ? new Date(date) : new Date();
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate() - d.getDay()); // Sunday
+  return d.getTime();
 }
 
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
+
+// ===== AUTH =====
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUser = user;
-    await loadUserData();
+    await loadOrInitUser();
     showKeyIn();
   } else {
+    document.getElementById('bottomNav').style.display = 'none';
     showLoginScreen();
   }
 });
-
-function showKeyIn() {
-  document.getElementById('app').innerHTML = `<div class="keyin-overlay"><div class="keyin-content"><div class="keyin-logo">GYES</div><div class="keyin-line"></div><div class="keyin-tag">Goal · Yield · Execution</div></div></div>`;
-  setTimeout(() => {
-    const o = document.querySelector('.keyin-overlay');
-    if (o) o.classList.add('fadeout');
-    setTimeout(showDashboard, 1000);
-  }, 2500);
-}
-
-function showLoginScreen() {
-  document.getElementById('app').innerHTML = `
-    <div class="login-screen">
-      <div class="login-logo">GYES</div>
-      <div class="login-tag">Goal · Yield · Execution</div>
-      <div class="login-form">
-        <input id="email" type="email" placeholder="Email" data-testid="login-email-input" autocomplete="email">
-        <input id="password" type="password" placeholder="Password" data-testid="login-password-input" autocomplete="current-password">
-        <button onclick="window.handleLogin()" data-testid="login-submit-button">Login</button>
-        <button class="btn-secondary" onclick="window.handleSignup()" data-testid="signup-submit-button">Sign Up</button>
-      </div>
-    </div>`;
-}
 
 window.handleLogin = async () => {
   const email = document.getElementById('email').value;
@@ -578,239 +412,382 @@ window.handleLogin = async () => {
 window.handleSignup = async () => {
   const email = document.getElementById('email').value;
   const password = document.getElementById('password').value;
-  try {
-    const cred = await createUserWithEmailAndPassword(auth, email, password);
-    await setDoc(doc(db, 'users', cred.user.uid), {
-      email, name: email.split('@')[0],
-      streak: 0, soloStreak: 0,
-      lastCheckIn: null, waterToday: 0,
-      build: null, buildStage: 0, buildType: null,
-      createdAt: serverTimestamp()
-    });
-  } catch (e) { toast(e.message); }
+  try { await createUserWithEmailAndPassword(auth, email, password); }
+  catch (e) { toast(e.message); }
 };
 
-async function loadUserData() {
-  const snap = await getDoc(doc(db, 'users', currentUser.uid));
-  userData = snap.data();
-  const today = getDayKey();
-  if (userData.lastCheckIn !== today) userData.waterToday = 0;
-}
-
-let timeTickInterval = null;
-let lastSeenDayKey = null;
-function startTimeTick() {
+window.logout = () => {
   if (timeTickInterval) clearInterval(timeTickInterval);
-  lastSeenDayKey = getDayKey();
-  timeTickInterval = setInterval(() => {
-    const el = document.getElementById('timeNow');
-    if (el) el.textContent = formatTimeEST();
-    // Day-bucket flipped → re-render so check-in & build buttons re-enable
-    const nowKey = getDayKey();
-    if (nowKey !== lastSeenDayKey) {
-      lastSeenDayKey = nowKey;
-      if (userData) showDashboard();
-    }
-  }, 1000);
+  if (buildTickInterval) clearInterval(buildTickInterval);
+  signOut(auth);
+};
+
+function freshUser(name) {
+  return {
+    email: currentUser.email,
+    name: name || (currentUser.email || 'Player').split('@')[0],
+    npcs: 0,
+    cash: 0,
+    characters: ['rookie'],
+    activeCharacter: 'rookie',
+    activeBuild: null,
+    lastCheckIn: 0,
+    lastGym: null,
+    cosmetics: { chains: [], tattoos: [], poses: [], props: [] },
+    weeklyCash: 0,
+    weekStart: getWeekStart(),
+    lastIncomeTick: Date.now(),
+    schemaVersion: SCHEMA_VERSION,
+    createdAt: Date.now()
+  };
 }
 
-function showDashboard() {
-  const isSolo = mode === 'solo';
-  const streak = isSolo ? userData.soloStreak : userData.streak;
-  const checkedToday = userData.lastCheckIn === getDayKey();
+async function loadOrInitUser() {
+  const ref = doc(db, 'users', currentUser.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    userData = freshUser();
+    await setDoc(ref, userData);
+  } else {
+    const d = snap.data();
+    if (d.schemaVersion !== SCHEMA_VERSION) {
+      // Wipe to fresh V1 schema
+      userData = freshUser(d.name);
+      await setDoc(ref, userData);
+      console.log('[GYES] migrated user to schema v' + SCHEMA_VERSION);
+    } else {
+      userData = d;
+    }
+  }
+  await applyIncomeOnLoad();
+  await applyWeeklyReset();
+}
+
+// ===== INCOME =====
+async function applyIncomeOnLoad() {
+  if ((userData.npcs || 0) <= 0) {
+    userData.lastIncomeTick = Date.now();
+    return;
+  }
+  const now = Date.now();
+  const ticks = Math.floor((now - (userData.lastIncomeTick || now)) / INCOME_TICK_MS);
+  if (ticks <= 0) return;
+  const earned = ticks * userData.npcs * CASH_PER_NPC_PER_HOUR;
+  const newTickAt = (userData.lastIncomeTick || now) + ticks * INCOME_TICK_MS;
+  userData.cash = (userData.cash || 0) + earned;
+  userData.weeklyCash = (userData.weeklyCash || 0) + earned;
+  userData.lastIncomeTick = newTickAt;
+  await updateDoc(doc(db, 'users', currentUser.uid), {
+    cash: userData.cash,
+    weeklyCash: userData.weeklyCash,
+    lastIncomeTick: newTickAt
+  });
+}
+
+async function applyWeeklyReset() {
+  const cw = getWeekStart();
+  if ((userData.weekStart || 0) < cw) {
+    userData.weeklyCash = 0;
+    userData.weekStart = cw;
+    await updateDoc(doc(db, 'users', currentUser.uid), { weeklyCash: 0, weekStart: cw });
+  }
+}
+
+// ===== BUILD QUEUE =====
+function getBuildStage(ab) {
+  if (!ab) return 0;
+  return Math.min(3, Math.floor((Date.now() - ab.startTime) / BUILD_STAGE_MS));
+}
+
+function buildEtaMs(ab) {
+  if (!ab) return 0;
+  const total = 3 * BUILD_STAGE_MS;
+  return Math.max(0, total - (Date.now() - ab.startTime));
+}
+
+function buildPct(ab) {
+  if (!ab) return 0;
+  return Math.min(100, ((Date.now() - ab.startTime) / (3 * BUILD_STAGE_MS)) * 100);
+}
+
+async function claimBuild() {
+  const ab = userData.activeBuild;
+  if (!ab || getBuildStage(ab) < 3) return;
+  const newChars = [...new Set([...(userData.characters || []), ab.name])];
+  await updateDoc(doc(db, 'users', currentUser.uid), {
+    activeBuild: null,
+    characters: newChars
+  });
+  userData.activeBuild = null;
+  userData.characters = newChars;
+  showBuildCompleteCelebration(ab.name);
+}
+
+window.claimBuild = claimBuild;
+
+function showBuildCompleteCelebration(charName) {
+  const char = CHARACTERS[charName];
+  const overlay = document.createElement('div');
+  overlay.className = 'celebrate-overlay';
+  let confetti = '';
+  for (let i = 0; i < 30; i++) {
+    const left = Math.random() * 100;
+    const delay = Math.random() * 2;
+    const colors = ['#ff006e','#00f0ff','#ff10f0','#ffd700'];
+    const color = colors[i % 4];
+    confetti += `<div class="confetti" style="left:${left}%;background:${color};animation-delay:${delay}s"></div>`;
+  }
+  overlay.innerHTML = `
+    ${confetti}
+    <div class="celebrate-content">
+      <div class="celebrate-title">BUILD COMPLETE</div>
+      <div class="celebrate-sub">${escapeHtml(char.name)} unlocked</div>
+      <div class="celebrate-portrait">${char.svg()}</div>
+      <div class="celebrate-actions">
+        <button class="btn-secondary" onclick="window.equipLater()" data-testid="equip-later">Equip Later</button>
+        <button onclick="window.equipNow('${charName}')" data-testid="equip-now">Equip Now</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+window.equipLater = () => {
+  document.querySelector('.celebrate-overlay')?.remove();
+  showDashboard();
+};
+
+window.equipNow = async (charName) => {
+  await updateDoc(doc(db, 'users', currentUser.uid), { activeCharacter: charName });
+  userData.activeCharacter = charName;
+  document.querySelector('.celebrate-overlay')?.remove();
+  toast(`Equipped ${CHARACTERS[charName].name}`);
+  showDashboard();
+};
+
+// ===== UI: LOGIN / KEY-IN =====
+function showLoginScreen() {
   document.getElementById('app').innerHTML = `
-    ${!navigator.onLine ? '<div class="offline">Offline Mode</div>' : ''}
+    <div class="login-screen">
+      <div class="login-logo">GYES</div>
+      <div class="login-tag">Gym · Yield · Empire</div>
+      <div class="login-form">
+        <input id="email" type="email" placeholder="Email" data-testid="login-email-input" autocomplete="email">
+        <input id="password" type="password" placeholder="Password" data-testid="login-password-input" autocomplete="current-password">
+        <button onclick="window.handleLogin()" data-testid="login-submit-button">Login</button>
+        <button class="btn-secondary" onclick="window.handleSignup()" data-testid="signup-submit-button">Sign Up</button>
+      </div>
+    </div>`;
+}
+
+function showKeyIn() {
+  document.getElementById('app').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:center;min-height:80vh;flex-direction:column">
+      <div class="login-logo" style="animation:dropIn 0.6s">GYES</div>
+      <div class="login-tag">Gym · Yield · Empire</div>
+    </div>`;
+  setTimeout(() => showDashboard(), 1200);
+}
+
+// ===== DASHBOARD =====
+function showDashboard() {
+  const offlineHTML = !navigator.onLine ? '<div class="offline">Offline Mode</div>' : '';
+  document.getElementById('app').innerHTML = `
+    ${offlineHTML}
     <div class="header-row">
       <div class="header-left"><h1>GYES</h1></div>
-      <div class="header-right">
-        <button class="btn-small btn-secondary" onclick="window.toggleTheme()" data-testid="theme-toggle-button">${theme === 'dark' ? 'Light' : 'Dark'}</button>
-        <button class="btn-small btn-secondary" onclick="window.toggleMode()" data-testid="mode-toggle-button">${isSolo ? 'Build' : 'Solo'}</button>
-      </div>
+      <div class="header-right"></div>
     </div>
     <div class="time-bar" data-testid="time-bar">
       <span class="time-now" id="timeNow">${formatTimeEST()}</span>
-      ${(TEST_FAST_TIME || TEST_BIG_RADIUS) ? `<span class="test-badge">${TEST_FAST_TIME ? '⚡30s=1d' : ''}${TEST_FAST_TIME && TEST_BIG_RADIUS ? ' · ' : ''}${TEST_BIG_RADIUS ? '📍3mi' : ''} · ${APP_VERSION}</span>` : `<span class="test-badge">${APP_VERSION}</span>`}
+      <span class="test-badge">${TEST_FAST_TIME ? '⚡30s=1d' : ''}${TEST_FAST_TIME && TEST_BIG_RADIUS ? ' · ' : ''}${TEST_BIG_RADIUS ? '📍3mi' : ''} · ${APP_VERSION}</span>
     </div>
     <div class="user-row">
       <div class="avatar-initials">${getInitials(userData.name)}</div>
-      <div class="editable-name" onclick="window.editName()" data-testid="user-name-display">${userData.name}</div>
+      <div class="editable-name" onclick="window.editName()" data-testid="user-name-display">${escapeHtml(userData.name)}</div>
       <button class="logout" onclick="window.logout()" data-testid="logout-button">Logout</button>
     </div>
+    <div id="screenContainer">${renderCurrentScreen()}</div>
+  `;
+  document.getElementById('bottomNav').style.display = 'flex';
+  document.getElementById('bottomNav').innerHTML = renderBottomNav();
+  startTimeTick();
+  startBuildTick();
+}
+
+function renderBottomNav() {
+  const tabs = [
+    { id: 'gym',       icon: '💪', label: 'Gym' },
+    { id: 'shop',      icon: '🛍️', label: 'Shop' },
+    { id: 'world',     icon: '🌆', label: 'World' },
+    { id: 'portfolio', icon: '📁', label: 'Portfolio' },
+    { id: 'board',     icon: '🏆', label: 'Board' }
+  ];
+  return tabs.map(t => `
+    <button class="nav-btn ${currentScreen === t.id ? 'active' : ''}" onclick="window.switchScreen('${t.id}')" data-testid="nav-${t.id}">
+      <span class="nav-icon">${t.icon}</span>
+      <span class="nav-label">${t.label}</span>
+    </button>
+  `).join('');
+}
+
+window.switchScreen = (s) => {
+  currentScreen = s;
+  showDashboard();
+};
+
+function renderCurrentScreen() {
+  switch (currentScreen) {
+    case 'gym': return renderGymScreen();
+    case 'shop': return renderShopScreen();
+    case 'world': return renderWorldScreen();
+    case 'portfolio': return renderPortfolioScreen();
+    case 'board': return renderBoardScreen();
+    default: return renderGymScreen();
+  }
+}
+
+function renderCashBar() {
+  const rate = (userData.npcs || 0) * CASH_PER_NPC_PER_HOUR;
+  return `
+    <div class="cash-bar" data-testid="cash-bar">
+      <div><div class="cash-label">CASH</div><div class="cash-value" id="cashValue">$${fmtCash(userData.cash || 0)}</div></div>
+      <div style="text-align:right"><div class="cash-label">/HR</div><div class="cash-rate">+$${fmtCash(rate)}</div></div>
+    </div>
+  `;
+}
+
+// ===== GYM SCREEN =====
+function renderGymScreen() {
+  const today = getDayKey();
+  const lastCheckIn = userData.lastCheckIn || 0;
+  const checkedToday = lastCheckIn > 0 && getDayKey(new Date(lastCheckIn)) === today;
+  const hasBuild = !!userData.activeBuild;
+  return `
+    ${renderCashBar()}
     <div class="card">
-      <div class="label">
-        <span>${isSolo ? 'Solo Streak' : 'Build Streak'}</span>
-        <span class="mode-tag">${isSolo ? 'SOLO' : 'BUILD'}</span>
-      </div>
-      <div class="${isSolo ? 'streak-solo' : 'streak'}" data-testid="streak-count">${streak}</div>
-      ${userData.lastGym && userData.lastCheckIn === getDayKey() ? `<div class="gym-banner" data-testid="last-gym-banner"><span class="pin">📍</span><span>Today @ <span class="gym-name">${escapeHtml(userData.lastGym)}</span></span></div>` : ''}
-      <button id="checkInBtn" ${checkedToday ? 'disabled' : ''} onclick="window.checkIn()" class="${isSolo ? 'btn-solo' : ''}" data-testid="check-in-button">
-        ${checkedToday ? '✓ Checked In · Wait ' + (TEST_FAST_TIME ? '30s' : 'Tomorrow') : (isSolo ? 'Check In' : '📍 Check In at Gym')}
+      <div class="label">📍 Gym Check-In</div>
+      <div style="text-align:center;color:var(--text2);font-size:11px;letter-spacing:1.5px;margin-bottom:10px">${checkedToday ? 'Already checked in this cycle' : 'Verify location to claim reward'}</div>
+      ${userData.lastGym && checkedToday ? `<div style="text-align:center;color:var(--gold2);font-size:12px;letter-spacing:1.5px;margin-bottom:8px;text-shadow:0 0 8px rgba(0,240,255,0.4)">Today @ ${escapeHtml(userData.lastGym)}</div>` : ''}
+      <button ${checkedToday || hasBuild ? 'disabled' : ''} onclick="window.startCheckIn()" data-testid="checkin-button">
+        ${hasBuild ? '🔒 Finish Current Build First' : (checkedToday ? '✓ Checked In' : "📍 I'm At Gym")}
       </button>
     </div>
-    ${!isSolo ? renderBuildCard() : ''}
-    ${renderWaterCard()}
-    ${renderWeekCard()}
-    ${renderChatCard()}
+    ${hasBuild ? renderBuildQueue() : ''}
+    <div class="card">
+      <div class="label">Stats</div>
+      <div class="stat-row"><span>NPCs Hired</span><span class="stat-val">${userData.npcs}/${NPC_CAP}</span></div>
+      <div class="stat-row"><span>Cash / Hour</span><span class="stat-val">$${fmtCash((userData.npcs || 0) * CASH_PER_NPC_PER_HOUR)}</span></div>
+      <div class="stat-row"><span>Characters Owned</span><span class="stat-val">${(userData.characters || []).length}/4</span></div>
+      <div class="stat-row"><span>Weekly Cash</span><span class="stat-val">$${fmtCash(userData.weeklyCash || 0)}</span></div>
+    </div>
   `;
-  listenToChat();
-  startTimeTick();
 }
 
-function renderBuildCard() {
-  const hasBuild = userData.build && userData.buildType;
-  if (!hasBuild) {
-    return `<div class="card">
-      <div class="label">Dream Build</div>
-      <div class="build-empty">No build selected</div>
-      <button onclick="window.showBuildModal()" data-testid="select-build-button">Select Build</button>
-    </div>`;
-  }
-  const stage = userData.buildStage || 0;
-  const total = BUILD_TOTAL;
-  const buildImg = stage > 0 ? getBuildSVG(userData.buildType, Math.min(stage, total)) : null;
-  const today = getDayKey();
-  const checkedToday = userData.lastCheckIn === today;
-  const builtToday = userData.lastBuildAt === today;
-  const buildComplete = stage >= total;
-
-  let btnLabel, btnDisabled, btnClass = '';
-  if (buildComplete) {
-    btnLabel = '🎉 Build Complete';
-    btnDisabled = true;
-  } else if (!checkedToday) {
-    btnLabel = '🔒 Check In First';
-    btnDisabled = true;
-  } else if (builtToday) {
-    btnLabel = '🔒 Check In Again to Build';
-    btnDisabled = true;
-  } else {
-    btnLabel = `🔨 Build Stage ${stage + 1}/${total}`;
-    btnDisabled = false;
-    btnClass = 'btn-build';
-  }
-
-  return `<div class="card">
-    <div class="label">
-      <span>Dream Build · ${userData.build.toUpperCase()}</span>
-      <div class="build-actions">
-        <button class="btn-small btn-secondary" onclick="window.showBuildModal()" data-testid="change-build-button">Change</button>
-        <button class="btn-small reset-btn" onclick="window.resetBuild()" data-testid="reset-build-button">Reset</button>
+function renderBuildQueue() {
+  const ab = userData.activeBuild;
+  if (!ab) return '';
+  const stage = getBuildStage(ab);
+  const char = CHARACTERS[ab.name];
+  const charName = char?.name || ab.name;
+  const stageLabels = ['Legs building...', 'Torso building...', 'Final polish...'];
+  const pct = buildPct(ab);
+  const isComplete = stage >= 3;
+  const eta = buildEtaMs(ab);
+  const etaSec = Math.ceil(eta / 1000);
+  // Reveal: stage 1 = top 33%, stage 2 = top 66%, stage 3 = full. Shown stage = current (so stage 0 hides 100%, stage 1 hides 67%, etc.)
+  const maskPct = [100, 67, 34, 0][Math.min(stage, 3)];
+  return `
+    <div class="card build-queue-card" data-testid="build-queue">
+      <div class="label">🔨 Build Queue${isComplete ? ' · COMPLETE' : ''}</div>
+      <div class="build-name">${escapeHtml(charName)}</div>
+      <div class="build-portrait">
+        <div class="char-portrait-wrap">
+          <div class="char-portrait-svg">${char ? char.svg() : ''}</div>
+          <div class="char-portrait-mask" style="height:${maskPct}%"></div>
+        </div>
       </div>
+      <div class="build-stage-label">${isComplete ? '🎉 READY TO CLAIM' : stageLabels[stage]}</div>
+      <div class="build-progress-bar"><div class="build-progress-fill" style="width:${pct}%"></div></div>
+      <div class="build-progress">${stage}/3</div>
+      <div class="build-eta">${isComplete ? '' : `Next stage in ${etaSec}s`}</div>
+      ${isComplete ? '<button onclick="window.claimBuild()" class="btn-build" data-testid="claim-build">🎉 Claim Reward</button>' : ''}
     </div>
-    <div class="build-container">
-      ${buildImg
-        ? `<img src="${buildImg}" class="build-reveal" alt="build stage ${stage}">`
-        : '<div class="build-empty">Check in & press Build to start</div>'}
-    </div>
-    <div class="build-progress">${stage}/${total} ${TEST_FAST_TIME ? 'STAGES' : 'DAYS'}</div>
-    <button id="buildBtn" class="${btnClass}" ${btnDisabled ? 'disabled' : ''} onclick="window.advanceBuild()" data-testid="advance-build-button">${btnLabel}</button>
-  </div>`;
+  `;
 }
 
-function renderWaterCard() {
-  const bottles = Array(8).fill(0).map((_, i) =>
-    `<div class="water-bottle ${i < userData.waterToday ? 'filled' : ''}" onclick="window.drinkWater(${i+1})" data-testid="water-bottle-${i+1}"></div>`
-  ).join('');
-  return `<div class="card">
-    <div class="label">Water Tracker</div>
-    <div class="water-count" data-testid="water-count">${userData.waterToday}/8</div>
-    <div class="water-grid">${bottles}</div>
-  </div>`;
-}
-
-function renderWeekCard() {
-  const days = ['S','M','T','W','T','F','S'];
-  const today = new Date();
-  const week = Array(7).fill(0).map((_, i) => {
-    const d = new Date(today);
-    d.setDate(today.getDate() - today.getDay() + i);
-    const done = !TEST_FAST_TIME && userData.lastCheckIn === d.toDateString();
-    const isToday = d.toDateString() === today.toDateString();
-    return `<div class="day ${done || (isToday && userData.lastCheckIn === getDayKey()) ? 'day-done' : ''}">${days[i]}</div>`;
-  }).join('');
-  return `<div class="card">
-    <div class="label">This Week</div>
-    <div class="week-grid">${week}</div>
-  </div>`;
-}
-
-function renderChatCard() {
-  return `<div class="card">
-    <div class="label">Squad Chat</div>
-    <div class="chat-box" id="chatBox"><div style="text-align:center;color:var(--text2);padding:20px;font-size:12px;letter-spacing:1.5px">Loading messages...</div></div>
-    <div class="chat-input-row">
-      <input id="chatInput" placeholder="Message..." onkeydown="if(event.key==='Enter')window.sendChat()" data-testid="chat-message-input" maxlength="500">
-      <button id="chatSendBtn" onclick="window.sendChat()" data-testid="chat-send-button">Send</button>
-    </div>
-  </div>`;
-}
-
-// ===== GPS Check-In Flow =====
-// Solo mode: skip GPS gating (it's a personal/private mode)
-// Build mode: must be within RADIUS_METERS of a PUBLIC_GYMS entry → pick character → streak/build increment
-
-function isInIframe() {
-  try { return window.self !== window.top; } catch (e) { return true; }
-}
-
-window.checkIn = () => {
-  if (mode === 'solo') {
-    // Solo mode keeps the simple instant check-in (no gym required)
-    return allowCheckIn(null, null, null);
+// ===== CHECK-IN FLOW =====
+window.startCheckIn = () => {
+  if (userData.activeBuild) { toast('Finish current build first'); return; }
+  const today = getDayKey();
+  if (userData.lastCheckIn > 0 && getDayKey(new Date(userData.lastCheckIn)) === today) {
+    toast('Already checked in today');
+    return;
   }
-  return checkInAtGym();
+  attemptGps();
 };
 
-// Manual location override — only available in TEST_BIG_RADIUS mode
-window.useTestLocation = (gymIndex) => {
-  const gym = PUBLIC_GYMS[gymIndex];
-  if (!gym) return;
-  const o = document.querySelector('.modal-overlay');
-  if (o) o.remove();
-  console.log(`[GYES TEST] Manual override: pretending to be at ${gym.name}`);
-  // Skip character modal — check in directly
-  allowCheckIn(null, null, gym.name);
+function attemptGps() {
+  if (!navigator.geolocation) { showGpsHelp('no-gps'); return; }
+  if (!window.isSecureContext) { showGpsHelp('no-https'); return; }
+  if (isInIframe()) { showGpsHelp('iframe'); return; }
+  toast('Locating...');
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude: lat, longitude: lng } = pos.coords;
+    let closest = null, dist = Infinity;
+    PUBLIC_GYMS.forEach(g => {
+      const d = haversine(lat, lng, g.lat, g.lng);
+      if (d < dist) { dist = d; closest = g; }
+    });
+    if (TEST_BIG_RADIUS) {
+      console.log(`[GYES] Your loc: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+      console.log(`[GYES] Closest gym: ${closest?.name} @ ${Math.round(dist)}m (radius ${RADIUS_M}m)`);
+    }
+    if (dist < RADIUS_M) {
+      onGymVerified(closest);
+    } else {
+      toast(`No gym within ${TEST_BIG_RADIUS ? '3 miles' : '200m'}`);
+    }
+  }, err => {
+    if (err.code === 1) showGpsHelp('denied');
+    else if (err.code === 2) showGpsHelp('unavailable');
+    else if (err.code === 3) showGpsHelp('timeout');
+    else toast('GPS: ' + err.message);
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+
+window.useTestLocation = (idx) => {
+  document.querySelector('.modal-overlay')?.remove();
+  console.log(`[GYES TEST] Override: ${PUBLIC_GYMS[idx].name}`);
+  onGymVerified(PUBLIC_GYMS[idx]);
 };
 
-function showGpsHelpModal(reason) {
+function showGpsHelp(reason) {
   const inIframe = isInIframe();
   const reasonText = {
     'denied': 'Location permission was <b>denied</b>.',
     'iframe': 'You are inside the Emergent preview <b>iframe</b>, which blocks GPS.',
     'unavailable': 'Location is currently <b>unavailable</b>.',
     'timeout': 'Location request <b>timed out</b>.',
-    'no-gps': '<b>Geolocation is not supported</b> on this device.',
+    'no-gps': '<b>Geolocation not supported</b> on this device.',
     'no-https': 'GPS requires <b>HTTPS</b>.'
   }[reason] || 'Location could not be obtained.';
-
   const openUrl = window.location.href.split('?')[0];
   const modal = document.createElement('div');
   modal.innerHTML = `
     <div class="modal-overlay" onclick="if(event.target===this)this.remove()">
-      <div class="modal" data-testid="gps-help-modal" style="max-width:420px">
+      <div class="modal" data-testid="gps-help-modal">
         <h3>📍 Location Blocked</h3>
-        <div style="font-size:13px;line-height:1.5;color:var(--text);margin-bottom:14px">
-          ${reasonText}
-        </div>
+        <div style="font-size:13px;line-height:1.5;color:var(--text);margin-bottom:14px">${reasonText}</div>
         ${inIframe ? `
-          <div style="font-size:12px;color:var(--gold2);background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);padding:10px;border-radius:6px;margin-bottom:14px;line-height:1.5">
-            <b>Fix:</b> Open the app in its own tab — Emergent's preview iframe blocks GPS by browser policy.
-          </div>
-          <a href="${openUrl}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">
-            <button data-testid="open-new-tab-btn">🚀 Open in New Tab</button>
-          </a>
+          <div style="font-size:12px;color:var(--gold2);background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);padding:10px;border-radius:6px;margin-bottom:14px;line-height:1.5"><b>Fix:</b> Open the app in its own tab — preview iframe blocks GPS.</div>
+          <a href="${openUrl}" target="_blank" rel="noopener" style="display:block;text-decoration:none"><button data-testid="open-new-tab-btn">🚀 Open in New Tab</button></a>
         ` : `
-          <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px">
-            <b>Fix on iOS:</b> Settings → Safari → Location → Allow<br>
-            <b>Fix on Chrome:</b> Click the lock icon in URL bar → Site Settings → Location → Allow<br>
-            <b>Fix on PWA:</b> Long-press app icon → App Info → Permissions → Location
-          </div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px"><b>iOS:</b> Settings → Safari → Location → Allow<br><b>Chrome:</b> Lock icon → Site Settings → Location → Allow</div>
         `}
         ${TEST_BIG_RADIUS ? `
-          <div class="char-section" style="margin-top:18px">⚡ Test Override — pick a gym</div>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            ${PUBLIC_GYMS.map((g, i) => `<button class="btn-secondary" style="width:100%;text-align:left;padding:10px 14px;font-size:11px" onclick="window.useTestLocation(${i})" data-testid="test-loc-${i}">📍 ${escapeHtml(g.name)}</button>`).join('')}
-          </div>
+          <div style="font-size:10px;text-transform:uppercase;color:var(--gold2);letter-spacing:2.5px;margin:18px 0 8px;text-align:center;font-weight:700">⚡ Test Override</div>
+          ${PUBLIC_GYMS.map((g,i) => `<button class="btn-secondary gps-list-btn" onclick="window.useTestLocation(${i})" data-testid="test-loc-${i}">📍 ${escapeHtml(g.name)}</button>`).join('')}
         ` : ''}
         <button class="btn-secondary" style="margin-top:14px" onclick="document.querySelector('.modal-overlay').remove()" data-testid="gps-help-close">Close</button>
       </div>
@@ -818,191 +795,288 @@ function showGpsHelpModal(reason) {
   document.body.appendChild(modal);
 }
 
-function checkInAtGym() {
-  if (!navigator.geolocation) {
-    showGpsHelpModal('no-gps');
-    return;
-  }
-  if (!window.isSecureContext) {
-    showGpsHelpModal('no-https');
-    return;
-  }
-  const btn = document.getElementById('checkInBtn');
-  if (btn) { btn.disabled = true; btn.textContent = '📡 Locating...'; }
-
-  // If we're in an iframe, GPS will likely fail silently or be denied — preempt with help
-  if (isInIframe()) {
-    if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
-    showGpsHelpModal('iframe');
-    return;
-  }
-
-  navigator.geolocation.getCurrentPosition(pos => {
-    const userLat = pos.coords.latitude;
-    const userLng = pos.coords.longitude;
-
-    let closestGym = null;
-    let closestDist = Infinity;
-    PUBLIC_GYMS.forEach(gym => {
-      const d = getDistanceMeters(userLat, userLng, gym.lat, gym.lng);
-      if (d < closestDist) { closestDist = d; closestGym = gym; }
-    });
-
-    if (TEST_BIG_RADIUS) {
-      console.log(`[GYES TEST_BIG_RADIUS] Your location: ${userLat.toFixed(5)}, ${userLng.toFixed(5)}`);
-      console.log(`[GYES TEST_BIG_RADIUS] Closest gym: ${closestGym?.name || 'none'} @ ${Math.round(closestDist)}m (radius: ${RADIUS_METERS}m)`);
-    }
-
-    if (closestDist < RADIUS_METERS) {
-      if (btn) btn.textContent = '✓ At ' + closestGym.name;
-      // Skip character/NPC modal — check-in is gym-only now
-      allowCheckIn(null, null, closestGym.name);
-    } else {
-      toast(`No gym within ${TEST_BIG_RADIUS ? '3 miles' : '200m'} (closest: ${Math.round(closestDist)}m)`);
-      if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
-    }
-  }, err => {
-    console.error('[GYES GPS error]', err);
-    if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
-    if (err.code === 1) showGpsHelpModal('denied');
-    else if (err.code === 2) showGpsHelpModal('unavailable');
-    else if (err.code === 3) showGpsHelpModal('timeout');
-    else toast('Location error: ' + err.message);
-  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
-}
-
-let _pendingGym = null;
-
-function showCharacterModal(gym, distMeters) {
+function onGymVerified(gym) {
   _pendingGym = gym;
+  const npcMaxed = (userData.npcs || 0) >= NPC_CAP;
   const modal = document.createElement('div');
   modal.innerHTML = `
-    <div class="modal-overlay" onclick="if(event.target===this)window.cancelGymCheckIn()">
-      <div class="modal" data-testid="character-modal">
+    <div class="modal-overlay" onclick="if(event.target===this)window.cancelReward()">
+      <div class="modal" data-testid="reward-modal">
         <h3>📍 ${escapeHtml(gym.name)}</h3>
-        <div style="text-align:center;color:var(--text2);font-size:11px;letter-spacing:1.5px;margin-top:-8px;margin-bottom:4px">${distMeters}m away · Pick who you train as</div>
-        <div class="char-section">Character</div>
-        <div class="char-grid">
-          ${CHARACTERS.map(c => `<button class="char-btn" onclick="window.confirmCheckIn('${c.id}', null)" data-testid="char-${c.id}">
-            <div class="char-icon">${c.svg}</div>
-            <div class="char-name">${c.name}</div>
-          </button>`).join('')}
+        <div style="text-align:center;color:var(--text2);font-size:11px;letter-spacing:2px;margin-bottom:14px">PICK ONE REWARD</div>
+        <div class="reward-option" onclick="window.pickCharReward()" data-testid="reward-character">
+          <div class="reward-icon">🔨</div>
+          <div class="reward-text">
+            <div class="reward-title">New Character</div>
+            <div class="reward-desc">Start a 3-stage build queue. ${TEST_FAST_TIME ? '~30s' : '3 hours'} to complete. Unlocks new character on completion.</div>
+          </div>
         </div>
-        <div class="char-section">— or NPC —</div>
-        <div class="char-grid">
-          ${NPCS.map(n => `<button class="char-btn npc-btn" onclick="window.confirmCheckIn(null, '${n.id}')" data-testid="npc-${n.id}">
-            <div class="char-icon">${n.svg}</div>
-            <div class="char-name">${n.name}</div>
-          </button>`).join('')}
+        <div class="reward-option npc ${npcMaxed ? 'disabled' : ''}" onclick="${npcMaxed ? '' : 'window.pickNpcReward()'}" data-testid="reward-npc">
+          <div class="reward-icon">${npcMaxed ? '🔒' : '👥'}</div>
+          <div class="reward-text">
+            <div class="reward-title">+5 NPCs ${npcMaxed ? '(MAXED)' : '(Instant)'}</div>
+            <div class="reward-desc">${npcMaxed ? 'You hit the 50/50 cap. Pick a character build instead.' : `+5 NPCs hired now. +$${5 * CASH_PER_NPC_PER_HOUR}/hr passive cash.`}</div>
+          </div>
         </div>
-        <button class="btn-secondary" style="margin-top:14px" onclick="window.cancelGymCheckIn()" data-testid="char-modal-cancel">Cancel</button>
+        <button class="btn-secondary" style="margin-top:12px" onclick="window.cancelReward()" data-testid="reward-cancel">Cancel</button>
       </div>
     </div>`;
   document.body.appendChild(modal);
 }
 
-window.cancelGymCheckIn = () => {
+window.cancelReward = () => {
   _pendingGym = null;
-  const o = document.querySelector('.modal-overlay');
-  if (o) o.remove();
-  const btn = document.getElementById('checkInBtn');
-  if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
+  document.querySelector('.modal-overlay')?.remove();
 };
 
-window.confirmCheckIn = async (charId, npcId) => {
-  const gymName = _pendingGym ? _pendingGym.name : null;
-  _pendingGym = null;
-  const o = document.querySelector('.modal-overlay');
-  if (o) o.remove();
-  await allowCheckIn(charId, npcId, gymName);
+window.pickCharReward = () => {
+  // Pick which character to build. Show locked free characters.
+  const lockedFree = Object.keys(CHARACTERS).filter(k =>
+    CHARACTERS[k].tier === 'free' && !(userData.characters || []).includes(k)
+  );
+  document.querySelector('.modal-overlay')?.remove();
+  if (lockedFree.length === 0) {
+    toast('All free characters owned! Try Premium in Shop.');
+    _pendingGym = null;
+    return;
+  }
+  const gym = _pendingGym;
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)window.cancelReward()">
+      <div class="modal" data-testid="char-pick-modal">
+        <h3>Pick Build Target</h3>
+        <div style="text-align:center;color:var(--text2);font-size:11px;letter-spacing:2px;margin-bottom:6px">@ ${escapeHtml(gym.name)}</div>
+        <div class="char-pick-grid">
+          ${lockedFree.map(k => `
+            <div class="char-pick" onclick="window.startBuild('${k}')" data-testid="pick-${k}">
+              <div class="char-pick-svg">${CHARACTERS[k].svg()}</div>
+              <div class="char-pick-name">${escapeHtml(CHARACTERS[k].name)}</div>
+            </div>
+          `).join('')}
+        </div>
+        <button class="btn-secondary" onclick="window.cancelReward()" data-testid="char-pick-cancel">Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
 };
 
-function getCharLabel(id) {
-  const c = CHARACTERS.find(x => x.id === id) || NPCS.find(x => x.id === id);
-  return c ? c.name : id;
+window.startBuild = async (charName) => {
+  const gym = _pendingGym;
+  _pendingGym = null;
+  document.querySelector('.modal-overlay')?.remove();
+  const ab = { type: 'character', name: charName, startTime: Date.now() };
+  await updateDoc(doc(db, 'users', currentUser.uid), {
+    activeBuild: ab,
+    lastCheckIn: Date.now(),
+    lastGym: gym?.name || null
+  });
+  userData.activeBuild = ab;
+  userData.lastCheckIn = Date.now();
+  userData.lastGym = gym?.name || null;
+  toast(`Build started: ${CHARACTERS[charName].name}`);
+  showDashboard();
+};
+
+window.pickNpcReward = async () => {
+  const gym = _pendingGym;
+  _pendingGym = null;
+  document.querySelector('.modal-overlay')?.remove();
+  const newNpcs = Math.min(NPC_CAP, (userData.npcs || 0) + NPC_PER_CHECKIN);
+  const added = newNpcs - (userData.npcs || 0);
+  await applyIncomeOnLoad(); // settle pending income before changing rate
+  await updateDoc(doc(db, 'users', currentUser.uid), {
+    npcs: newNpcs,
+    lastCheckIn: Date.now(),
+    lastGym: gym?.name || null,
+    lastIncomeTick: Date.now()
+  });
+  userData.npcs = newNpcs;
+  userData.lastCheckIn = Date.now();
+  userData.lastGym = gym?.name || null;
+  userData.lastIncomeTick = Date.now();
+  toast(`+${added} NPCs Hired! Cash/hr +$${added * CASH_PER_NPC_PER_HOUR}`);
+  showDashboard();
+};
+
+// ===== SHOP SCREEN =====
+function renderShopScreen() {
+  return `
+    ${renderCashBar()}
+    <div class="shop-tabs">
+      <button class="shop-tab ${currentShopTab === 'drip' ? 'active' : ''}" onclick="window.setShopTab('drip')" data-testid="shop-tab-drip">💎 Drip · GYES Cash</button>
+      <button class="shop-tab ${currentShopTab === 'premium' ? 'active' : ''}" onclick="window.setShopTab('premium')" data-testid="shop-tab-premium">👑 Premium · IRL $</button>
+    </div>
+    ${currentShopTab === 'drip' ? renderDripShop() : renderPremiumShop()}
+  `;
 }
 
-async function allowCheckIn(charId, npcId, gymName) {
-  const today = getDayKey();
-  const field = mode === 'solo' ? 'soloStreak' : 'streak';
-  const newStreak = (userData[field] || 0) + 1;
-  const updates = {
-    lastCheckIn: today,
-    [field]: newStreak,
-    lastGym: gymName || null,
-    lastCharacter: charId || npcId || null
-  };
-  // NOTE: buildStage is NO LONGER auto-advanced here. Pressing the Build button does that.
-  try {
-    await updateDoc(doc(db, 'users', currentUser.uid), updates);
-    userData = { ...userData, ...updates };
-    const charName = charId || npcId ? ' as ' + getCharLabel(charId || npcId) : '';
-    const gymPart = gymName ? ' @ ' + gymName : '';
-    const hasBuild = userData.build && userData.buildType && mode === 'build';
-    const canBuild = hasBuild && (userData.buildStage || 0) < BUILD_TOTAL;
-    toast(`+1 Day${gymPart}${charName}!${canBuild ? ' Now press BUILD' : ''}`);
-    showDashboard();
-  } catch (e) { toast('Check-in failed: ' + e.message); }
+window.setShopTab = (t) => { currentShopTab = t; showDashboard(); };
+
+function renderDripShop() {
+  return COSMETICS.map(c => {
+    const owned = (userData.cosmetics?.[c.type] || []).includes(c.id);
+    const canAfford = (userData.cash || 0) >= c.cost;
+    return `
+      <div class="shop-item">
+        <div class="shop-item-icon">${c.icon}</div>
+        <div class="shop-item-info">
+          <div class="shop-item-name">${c.name}</div>
+          <div class="shop-item-desc">${c.desc}</div>
+          <div class="shop-item-price">$${fmtCash(c.cost)} Cash</div>
+        </div>
+        <button ${owned || !canAfford ? 'disabled' : ''} onclick="window.buyCosmetic('${c.id}')" data-testid="buy-${c.id}">
+          ${owned ? '✓ Owned' : (canAfford ? 'Buy' : 'Need $' + fmtCash(c.cost - (userData.cash || 0)))}
+        </button>
+      </div>
+    `;
+  }).join('');
 }
 
-// Press the Build button to actually advance the build stage (gated by check-in)
-window.advanceBuild = async () => {
-  const today = getDayKey();
-  if (userData.lastCheckIn !== today) {
-    toast('Check in first to unlock building');
-    return;
+function renderPremiumShop() {
+  return `
+    <div class="shop-item">
+      <div class="shop-item-icon">👑</div>
+      <div class="shop-item-info">
+        <div class="shop-item-name">Prince <span class="premium-tag">Premium</span></div>
+        <div class="shop-item-desc">Unlocks Prince character (still requires 3-stage gym build after purchase). No income boost. No build skip.</div>
+        <div class="shop-item-price">$9.99 USD <span class="coming-soon-tag">Coming Soon</span></div>
+      </div>
+      <button disabled onclick="window.premiumComingSoon()" data-testid="buy-prince">Soon</button>
+    </div>
+    <div style="text-align:center;color:var(--text2);font-size:10px;letter-spacing:2px;line-height:1.6;padding:18px 14px;border:1px dashed rgba(255,0,110,0.2);border-radius:8px;margin-top:8px">
+      IRL $ unlocks BASE items only.<br>NEVER pay-to-win. NEVER skip gym.<br>v1.1 will enable real purchases.
+    </div>
+  `;
+}
+
+window.premiumComingSoon = () => toast('Premium unlocks coming v1.1');
+
+window.buyCosmetic = async (id) => {
+  const item = COSMETICS.find(x => x.id === id);
+  if (!item) return;
+  if ((userData.cash || 0) < item.cost) { toast('Not enough Cash'); return; }
+  const cosmetics = userData.cosmetics || { chains: [], tattoos: [], poses: [], props: [] };
+  if (!cosmetics[item.type]) cosmetics[item.type] = [];
+  if (cosmetics[item.type].includes(item.id)) { toast('Already owned'); return; }
+  cosmetics[item.type] = [...cosmetics[item.type], item.id];
+  const newCash = userData.cash - item.cost;
+  await updateDoc(doc(db, 'users', currentUser.uid), { cash: newCash, cosmetics });
+  userData.cash = newCash;
+  userData.cosmetics = cosmetics;
+  toast(`${item.name} acquired!`);
+  showDashboard();
+};
+
+// ===== WORLD SCREEN =====
+function renderWorldScreen() {
+  const activeChar = CHARACTERS[userData.activeCharacter] || CHARACTERS.rookie;
+  const npcCount = Math.min(userData.npcs || 0, 20); // visual cap
+  let npcEls = '';
+  for (let i = 0; i < npcCount; i++) {
+    const dur = (5 + Math.random() * 5).toFixed(1);
+    const delay = (Math.random() * -10).toFixed(1);
+    const dir = Math.random() > 0.5 ? '' : 'left';
+    npcEls += `<div class="world-npc ${dir}" style="--dur:${dur}s;--delay:${delay}s;bottom:${5 + Math.random() * 22}px"></div>`;
   }
-  if (userData.lastBuildAt === today) {
-    toast('Already built today — wait ' + (TEST_FAST_TIME ? '30s' : 'tomorrow'));
-    return;
-  }
-  if ((userData.buildStage || 0) >= BUILD_TOTAL) {
-    toast('Build complete! Reset to start over');
-    return;
-  }
-  const newStage = (userData.buildStage || 0) + 1;
+  const hasBench = (userData.cosmetics?.props || []).includes('bench');
+  return `
+    ${renderCashBar()}
+    <div class="world-info">
+      <div class="world-stat"><div class="v">${userData.npcs || 0}</div><div class="l">NPCs</div></div>
+      <div class="world-stat"><div class="v">$${fmtCash((userData.npcs || 0) * CASH_PER_NPC_PER_HOUR)}</div><div class="l">Cash / Hr</div></div>
+    </div>
+    <div class="world-stage" data-testid="world-stage">
+      <div class="world-sun"></div>
+      <div class="world-character">${activeChar.svg()}</div>
+      ${hasBench ? '<div style="position:absolute;left:20px;bottom:14px;width:50px;height:18px;background:linear-gradient(180deg,var(--gold2),#0096c7);border-radius:3px;box-shadow:0 0 12px rgba(0,240,255,0.6);z-index:2"></div>' : ''}
+      <div class="world-npcs">${npcEls}</div>
+    </div>
+    <div style="text-align:center;color:var(--text2);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700">Active: ${escapeHtml(activeChar.name)}</div>
+  `;
+}
+
+// ===== PORTFOLIO SCREEN =====
+function renderPortfolioScreen() {
+  const owned = userData.characters || [];
+  const grid = owned.map(k => {
+    const c = CHARACTERS[k];
+    if (!c) return '';
+    const isActive = userData.activeCharacter === k;
+    return `
+      <div class="port-char ${isActive ? 'active' : ''}" onclick="window.equipFromPortfolio('${k}')" data-testid="port-${k}">
+        <div class="port-char-svg">${c.svg()}</div>
+        <div class="port-char-name">${escapeHtml(c.name)}</div>
+        ${isActive ? '<div class="port-char-equipped">EQUIPPED</div>' : '<div style="font-size:9px;color:var(--text2);letter-spacing:1.5px">TAP TO EQUIP</div>'}
+      </div>
+    `;
+  }).join('');
+  return `
+    ${renderCashBar()}
+    <div class="card">
+      <div class="label">📁 Portfolio Stats</div>
+      <div class="stat-row"><span>Total Cash</span><span class="stat-val">$${fmtCash(userData.cash || 0)}</span></div>
+      <div class="stat-row"><span>Weekly Cash</span><span class="stat-val">$${fmtCash(userData.weeklyCash || 0)}</span></div>
+      <div class="stat-row"><span>NPCs</span><span class="stat-val">${userData.npcs || 0}/${NPC_CAP}</span></div>
+      <div class="stat-row"><span>Cash / Hr</span><span class="stat-val">$${fmtCash((userData.npcs || 0) * CASH_PER_NPC_PER_HOUR)}</span></div>
+      <div class="stat-row"><span>Cosmetics Owned</span><span class="stat-val">${Object.values(userData.cosmetics || {}).reduce((a,b)=>a+(b?.length||0),0)}</span></div>
+    </div>
+    <div class="card">
+      <div class="label">Characters (${owned.length}/4)</div>
+      <div class="portfolio-grid" data-testid="portfolio-grid">${grid}</div>
+    </div>
+  `;
+}
+
+window.equipFromPortfolio = async (charName) => {
+  if (userData.activeCharacter === charName) return;
+  await updateDoc(doc(db, 'users', currentUser.uid), { activeCharacter: charName });
+  userData.activeCharacter = charName;
+  toast(`Equipped ${CHARACTERS[charName].name}`);
+  showDashboard();
+};
+
+// ===== BOARD SCREEN =====
+function renderBoardScreen() {
+  // Trigger leaderboard load on next tick
+  setTimeout(() => loadLeaderboard(), 50);
+  return `
+    ${renderCashBar()}
+    <div class="card">
+      <div class="label">🏆 Top 100 Weekly · Resets Sunday</div>
+      <div id="leaderboardList" data-testid="leaderboard-list"><div class="empty-state">Loading...</div></div>
+    </div>
+  `;
+}
+
+async function loadLeaderboard() {
   try {
-    await updateDoc(doc(db, 'users', currentUser.uid), {
-      buildStage: newStage,
-      lastBuildAt: today
+    const q = query(collection(db, 'users'), orderBy('weeklyCash', 'desc'), limit(100));
+    const snap = await getDocs(q);
+    const rows = [];
+    let rank = 0;
+    snap.forEach(d => {
+      rank++;
+      const u = d.data();
+      const isMe = d.id === currentUser.uid;
+      const top = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
+      rows.push(`
+        <div class="lb-row ${isMe ? 'me' : ''}" data-testid="lb-row-${rank}">
+          <div class="lb-rank ${top}">#${rank}</div>
+          <div class="lb-name">${escapeHtml(u.name || 'Player')}${isMe ? ' (YOU)' : ''}</div>
+          <div class="lb-cash">$${fmtCash(u.weeklyCash || 0)}</div>
+        </div>
+      `);
     });
-    userData.buildStage = newStage;
-    userData.lastBuildAt = today;
-    if (newStage >= BUILD_TOTAL) {
-      toast(`🎉 BUILD COMPLETE! ${newStage}/${BUILD_TOTAL}`);
-    } else {
-      toast(`🔨 Stage ${newStage}/${BUILD_TOTAL}!`);
-    }
-    showDashboard();
-  } catch (e) { toast('Build failed: ' + e.message); }
-};
+    const el = document.getElementById('leaderboardList');
+    if (el) el.innerHTML = rows.length ? rows.join('') : '<div class="empty-state">No players yet — be the first!</div>';
+  } catch (e) {
+    const el = document.getElementById('leaderboardList');
+    if (el) el.innerHTML = `<div class="empty-state" style="color:#ff6b9d">Error: ${escapeHtml(e.message)}</div>`;
+  }
+}
 
-window.resetBuild = async () => {
-  if (!confirm('Reset your build progress to 0? Your streak stays.')) return;
-  try {
-    await updateDoc(doc(db, 'users', currentUser.uid), { buildStage: 0, lastBuildAt: null });
-    userData.buildStage = 0;
-    userData.lastBuildAt = null;
-    toast('Build reset');
-    showDashboard();
-  } catch (e) { toast('Reset failed: ' + e.message); }
-};
-
-window.drinkWater = async (count) => {
-  await updateDoc(doc(db, 'users', currentUser.uid), { waterToday: count });
-  userData.waterToday = count;
-  showDashboard();
-};
-
-window.toggleMode = () => { mode = mode === 'build' ? 'solo' : 'build'; showDashboard(); };
-
-window.toggleTheme = () => {
-  theme = theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', theme);
-  document.documentElement.setAttribute('data-theme', theme);
-  showDashboard();
-};
-
+// ===== USERNAME EDIT =====
 window.editName = () => {
   const modal = document.createElement('div');
   modal.innerHTML = `
@@ -1010,156 +1084,114 @@ window.editName = () => {
       <div class="modal">
         <h3>Change Username</h3>
         <input id="newNameInput" type="text" placeholder="Enter new name" maxlength="30" value="${escapeHtml(userData.name || '')}" data-testid="username-input">
-        <div class="modal-actions">
+        <div style="display:flex;gap:8px;margin-top:14px">
           <button class="btn-secondary" onclick="document.querySelector('.modal-overlay').remove()" data-testid="username-cancel">Cancel</button>
           <button onclick="window.saveName()" data-testid="username-save">Save</button>
         </div>
       </div>
     </div>`;
   document.body.appendChild(modal);
-  setTimeout(() => {
-    const inp = document.getElementById('newNameInput');
-    if (inp) { inp.focus(); inp.select(); }
-  }, 100);
+  setTimeout(() => { const inp = document.getElementById('newNameInput'); if (inp) { inp.focus(); inp.select(); } }, 100);
 };
 
 window.saveName = async () => {
   const inp = document.getElementById('newNameInput');
   const name = inp.value.trim();
   if (!name) { toast('Name cannot be empty'); return; }
-  try {
-    await updateDoc(doc(db, 'users', currentUser.uid), { name });
-    userData.name = name;
-    document.querySelector('.modal-overlay').remove();
-    toast('Name updated');
-    showDashboard();
-  } catch (e) { toast('Update failed: ' + e.message); }
-};
-
-window.logout = () => {
-  if (timeTickInterval) clearInterval(timeTickInterval);
-  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
-  signOut(auth);
-};
-
-window.showBuildModal = () => {
-  const modal = document.createElement('div');
-  modal.innerHTML = `
-    <div class="modal-overlay" onclick="if(event.target===this)this.remove()">
-      <div class="modal">
-        <h3>Select Build</h3>
-        <div class="build-grid">
-          <div class="build-option-group">
-            <div class="build-label">Body</div>
-            <button onclick="window.selectBuild('muscle','body')" data-testid="build-muscle">Muscle</button>
-            <button onclick="window.selectBuild('sixpack','body')" data-testid="build-sixpack">Six Pack</button>
-          </div>
-          <div class="build-option-group">
-            <div class="build-label">Vehicle</div>
-            <button onclick="window.selectBuild('fast','car')" data-testid="build-fast-car">Fast Car</button>
-            <button onclick="window.selectBuild('moto','car')" data-testid="build-motorcycle">Motorcycle</button>
-          </div>
-        </div>
-        <button class="btn-secondary" onclick="document.querySelector('.modal-overlay').remove()" data-testid="build-modal-cancel">Cancel</button>
-      </div>
-    </div>`;
-  document.body.appendChild(modal);
-};
-
-window.selectBuild = async (build, type) => {
-  await updateDoc(doc(db, 'users', currentUser.uid), { build, buildType: type, buildStage: 0 });
-  userData.build = build;
-  userData.buildType = type;
-  userData.buildStage = 0;
+  await updateDoc(doc(db, 'users', currentUser.uid), { name });
+  userData.name = name;
   document.querySelector('.modal-overlay').remove();
+  toast('Name updated');
   showDashboard();
 };
 
-window.sendChat = async () => {
-  const input = document.getElementById('chatInput');
-  const btn = document.getElementById('chatSendBtn');
-  if (!input) return;
-  const text = input.value.trim();
-  if (!text) { toast('Type a message first'); return; }
-  if (!currentUser) { toast('Not signed in'); return; }
-  if (btn) btn.disabled = true;
-  try {
-    await addDoc(collection(db, 'chat'), {
-      text,
-      uid: currentUser.uid,
-      name: userData.name || 'Anon',
-      ts: serverTimestamp(),
-      clientTs: Date.now()
-    });
-    input.value = '';
-  } catch (e) {
-    console.error('Chat send failed', e);
-    toast('Send failed: ' + (e.message || e.code || 'unknown'));
-  } finally {
-    if (btn) btn.disabled = false;
-    input.focus();
-  }
-};
-
-let chatUnsub = null;
-function listenToChat() {
-  if (chatUnsub) chatUnsub();
-  const q = query(collection(db, 'chat'), orderBy('clientTs', 'desc'));
-  chatUnsub = onSnapshot(q, (snap) => {
-    const box = document.getElementById('chatBox');
-    if (!box) return;
-    if (snap.empty) {
-      box.innerHTML = '<div style="text-align:center;color:var(--text2);padding:20px;font-size:12px;letter-spacing:1.5px">No messages yet — say hi 👋</div>';
-      return;
+// ===== TIME TICK & BUILD TICK =====
+function startTimeTick() {
+  if (timeTickInterval) clearInterval(timeTickInterval);
+  lastSeenDayKey = getDayKey();
+  timeTickInterval = setInterval(() => {
+    const el = document.getElementById('timeNow');
+    if (el) el.textContent = formatTimeEST();
+    const nowKey = getDayKey();
+    if (nowKey !== lastSeenDayKey) {
+      lastSeenDayKey = nowKey;
+      if (userData) showDashboard();
     }
-    box.innerHTML = snap.docs.slice(0, 50).reverse().map(d => {
-      const m = d.data();
-      return `<div class="chat-msg">
-        <div class="chat-header">
-          <div class="chat-initials">${getInitials(m.name || '??')}</div>
-          <strong>${escapeHtml(m.name || 'Anon')}</strong>
-        </div>
-        ${escapeHtml(m.text || '')}
-      </div>`;
-    }).join('');
-    box.scrollTop = box.scrollHeight;
-  }, (err) => {
-    console.error('Chat listen error', err);
-    const box = document.getElementById('chatBox');
-    if (box) box.innerHTML = `<div style="color:#ff6b9d;padding:12px;font-size:12px">Chat error: ${escapeHtml(err.message)}</div>`;
-  });
+    // Update cash display in cash-bar
+    const cashEl = document.getElementById('cashValue');
+    if (cashEl && userData) {
+      const liveCash = (userData.cash || 0) + estimateUnsavedCash();
+      cashEl.textContent = '$' + fmtCash(liveCash);
+    }
+  }, 1000);
 }
 
-function getInitials(name) {
-  if (!name) return '??';
-  return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+function estimateUnsavedCash() {
+  if (!userData || !userData.npcs || !userData.lastIncomeTick) return 0;
+  const elapsed = Date.now() - userData.lastIncomeTick;
+  if (elapsed < INCOME_TICK_MS) return 0;
+  const ticks = Math.floor(elapsed / INCOME_TICK_MS);
+  return ticks * userData.npcs * CASH_PER_NPC_PER_HOUR;
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function startBuildTick() {
+  if (buildTickInterval) clearInterval(buildTickInterval);
+  buildTickInterval = setInterval(async () => {
+    if (currentScreen === 'gym' && userData?.activeBuild) {
+      // Live update build queue card
+      const card = document.querySelector('[data-testid="build-queue"]');
+      if (card) {
+        const ab = userData.activeBuild;
+        const stage = getBuildStage(ab);
+        const pct = buildPct(ab);
+        const fill = card.querySelector('.build-progress-fill');
+        const stageEl = card.querySelector('.build-progress');
+        const labelEl = card.querySelector('.build-stage-label');
+        const etaEl = card.querySelector('.build-eta');
+        const maskEl = card.querySelector('.char-portrait-mask');
+        if (fill) fill.style.width = pct + '%';
+        if (stageEl) stageEl.textContent = stage + '/3';
+        const labels = ['Legs building...', 'Torso building...', 'Final polish...'];
+        const isComplete = stage >= 3;
+        if (labelEl) labelEl.textContent = isComplete ? '🎉 READY TO CLAIM' : labels[stage];
+        const etaSec = Math.ceil(buildEtaMs(ab) / 1000);
+        if (etaEl) etaEl.textContent = isComplete ? '' : `Next stage in ${etaSec}s`;
+        if (maskEl) {
+          const maskPct = [100, 67, 34, 0][Math.min(stage, 3)];
+          maskEl.style.height = maskPct + '%';
+        }
+        // If just completed and no claim button → re-render to show button
+        if (isComplete && !card.querySelector('[data-testid="claim-build"]')) {
+          showDashboard();
+        }
+      }
+    }
+    // Income visible tick
+    if (userData?.npcs > 0 && estimateUnsavedCash() > 0 && Math.random() < 0.1) {
+      // Periodically persist
+      await applyIncomeOnLoad();
+    }
+    // Lazy-load leaderboard if on board screen
+    if (currentScreen === 'board') {
+      const list = document.getElementById('leaderboardList');
+      if (list && list.querySelector('.empty-state') && list.textContent.includes('Loading')) {
+        loadLeaderboard();
+      }
+    }
+  }, 1000);
 }
 
-function toast(msg) {
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 3000);
-}
-
+// ===== SW REGISTRATION =====
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js').then((reg) => {
-      // Force-check for updates every time the page loads
+    navigator.serviceWorker.register('/service-worker.js').then(reg => {
       reg.update();
-      // If a new SW is waiting, activate it immediately
       if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
         if (!nw) return;
         nw.addEventListener('statechange', () => {
           if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-            // New version installed — tell it to take over and reload
             nw.postMessage({ type: 'SKIP_WAITING' });
           }
         });
@@ -1183,7 +1215,6 @@ if ('serviceWorker' in navigator) {
   </svg>
   <p style="color:#FFF !important;font-family:'Inter',sans-serif !important;font-size:13px !important;font-weight:600 !important;line-height:20px !important;margin:0 !important;white-space:nowrap !important;">Made with Emergent</p>
 </a>
-
 <script>
 !(function(t,e){var o,n,p,r;e.__SV||((window.posthog=e),(e._i=[]),(e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&((t=t[o[0]]),(e=o[1])),(t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))})}((p=t.createElement("script")).type="text/javascript"),(p.crossOrigin="anonymous"),(p.async=!0),(p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js"),(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?(u=e[a]=[]):(a="posthog"),u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])}),(e.__SV=1))})(document,window.posthog||[]);
 posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",session_recording:{recordCrossOriginIframes:true,capturePerformance:false}});

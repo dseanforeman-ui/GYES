@@ -1,5 +1,5 @@
 // GYES Service Worker v3 - aggressive update strategy
-const CACHE_VERSION = 'gyes-v4-2026-01-gps';
+const CACHE_VERSION = 'gyes-v6-2026-01-tycoon';
 const CORE_ASSETS = [
   '/manifest.json',
   '/icon-192.png',

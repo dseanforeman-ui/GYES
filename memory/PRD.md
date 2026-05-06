@@ -1,73 +1,99 @@
-# GYES — Goal Yield Execution System
-
-## Original Problem Statement
-Single-file HTML PWA with Firebase Auth + Firestore. Miami Vice neon re-skin + PWA + progressive build art + GPS gym check-in.
+# GYES — Gym-Gated Idle Tycoon V1
 
 ## Architecture
-- **Frontend**: Vanilla HTML/CSS/JS served from `/app/frontend/public/index.html` via CRA dev server. React `App.js` returns `null`.
-- **Backend**: Firebase project `gyes-7b908` — Auth + Firestore (`users`, `chat`).
-- **PWA**: Service worker v4 — network-only for HTML, cache-first for static, bypasses Firebase/PostHog.
-- **GPS**: HTML5 Geolocation API + Haversine distance against `PUBLIC_GYMS` constant.
+- **Frontend**: Single-file vanilla HTML/CSS/JS PWA at `/app/frontend/public/index.html` (~1230 lines). React `App.js` returns `null`.
+- **Backend**: Firebase project `gyes-7b908` — Auth + Firestore (`users` collection only; `chat` deprecated).
+- **PWA**: Service worker v6 — network-first navigation, auto-update on reload.
+- **Theme**: Miami Vice neon (hot pink + cyan + magenta on dark purple) preserved across V1.
 
-## Core Features (live in v4.2026-01-r3-gps)
-- Email/password Firebase auth with key-in splash
-- Build & Solo streak modes
-- Progressive Dream Build (3 stages × 4 builds: muscle, sixpack, fast-car, motorcycle)
-- Reset build button
-- Water tracker (8/day)
-- Week grid
-- Realtime Squad Chat (clientTs-ordered for instant render)
-- Live EST clock + version badge
-- Username modal
-- Theme toggle
-- Installable PWA with auto-update on reload
-- **GPS Gym Check-In** (BUILD mode only) — geolocates user, finds closest gym in `PUBLIC_GYMS`, checks against `RADIUS_METERS`, opens character/NPC picker modal
-- **Character/NPC selection** — 4 characters (Trainer, Fighter, Racer, Lifter) + 4 NPCs (Coach, Spotter, Rival, Squad). Inline Miami-Vice SVG icons.
-- **Gym banner** on dashboard shows today's gym + character
+## V1 Core Loop
+1. **Gym Check-In** (1×/day, 30s in TEST_FAST_TIME) → GPS verified within radius of `PUBLIC_GYMS`
+2. **Reward Modal**: Pick **New Character** (3-stage build queue) OR **+5 NPCs** (instant)
+3. **Build Queue**: Passive timestamp-based progression. 1 stage per hour IRL (10s in TEST). Mask reveals top 33% → 66% → 100% of character SVG.
+4. **Build Complete**: Confetti celebration → Equip Now / Equip Later → character added to portfolio.
+5. **NPCs**: Generate cash passively at 100/hr each. Cap = 50.
+6. **Cash**: Spend on Drip cosmetics (Gold Chain, Tribal Tattoo, Pose Pack, Gym Bench). NEVER on characters/NPCs/income.
 
 ## Test Flags (split, both ON for testing)
-- `TEST_FAST_TIME = true` → 30 sec = 1 day (cooldown)
-- `TEST_BIG_RADIUS = true` → 3-mile gym radius (vs 200m)
-- Set BOTH to `false` for App Store / production
+- `TEST_FAST_TIME = true` → 30s = 1 day, 10s = 1 build stage, 1.25s = 1 game-hour income tick
+- `TEST_BIG_RADIUS = true` → 4828m radius (vs 200m prod)
+- Set BOTH `false` for App Store
 
-## PUBLIC_GYMS list
-- Planet Fitness Wellington · LA Fitness Royal Palm · Crunch Fitness · 24 Hour Fitness · Gold's Gym
+## 5 Screens (bottom nav)
+1. **Gym** — Check-in card, active build queue, stats
+2. **Shop** — Drip tab (4 cosmetics by Cash) + Premium tab (Prince $9.99 Coming Soon stub)
+3. **World** — Animated stage with active character + walking NPCs + sun + grid horizon
+4. **Portfolio** — Stats summary + grid of owned characters (tap to equip)
+5. **Board** — Top 100 weekly leaderboard (resets Sunday)
 
-## Solo vs Build mode
-- **Build mode**: GPS-gated check-in (must be near a public gym, picks character/NPC, increments build stage)
-- **Solo mode**: Instant private check-in (no GPS), only updates soloStreak
+## Characters (4 stubs, inline Miami-Vice SVG)
+- **Rookie** (free, default — equipped at signup)
+- **Tank** (free, unlock via build)
+- **Shredder** (free, unlock via build)
+- **Prince** (premium $9.99 — Coming Soon stub, no Stripe in V1)
 
-## New Firestore fields per user
-- `lastGym` — name of last gym checked into
-- `lastCharacter` — id of character/NPC picked at last check-in
+## Firestore Schema (V1)
+```
+users/{uid} = {
+  email, name,
+  npcs: 0,                  // 0..50
+  cash: 0,                  // GYES Cash (lifetime)
+  characters: ["rookie"],   // unlocked character ids
+  activeCharacter: "rookie",
+  activeBuild: null | { type:"character", name:"tank", startTime:<ms> },
+  lastCheckIn: 0,           // ms timestamp
+  lastGym: null,
+  cosmetics: { chains:[], tattoos:[], poses:[], props:[] },
+  weeklyCash: 0,            // resets Sunday
+  weekStart: <ms>,          // last Sunday midnight
+  lastIncomeTick: <ms>,
+  schemaVersion: 1,
+  createdAt: <ms>
+}
+```
+
+## Anti-Whale Rules (enforced)
+- IRL $ → BASE unlocks ONLY (characters, worlds, premium cosmetics). Zero income boost. Zero build skip.
+- GYES Cash → DRIP + decor ONLY. Never characters. Never NPCs.
+- Bought characters STILL require 3-stage gym build.
+- NPC cap = 50 hard wall. Once maxed, +5 NPC option hidden, only character build available.
 
 ## Implementation Log
-- **2026-01 r1**: Miami Vice rebuild + PWA
-- **2026-01 r2**: Progressive build SVGs, 30-sec test mode, EST clock, reset button, username modal, chat fix, white text on neon
-- **2026-01 r3-gps**: Split TEST_FAST_TIME / TEST_BIG_RADIUS flags. PUBLIC_GYMS array. Haversine distance. GPS gating with permission/timeout error toasts. Character & NPC selection modal with inline neon SVGs. Gym banner on dashboard. SW cache bumped to v4.
+- **2026-01 r1-r5**: Original Miami Vice rebuild + PWA + progressive build SVGs + GPS + character/NPC modals + check-in/build separation
+- **2026-01 r7**: Removed character modal from check-in flow
+- **2026-01 v6 (tycoon)**: Full V1 rewrite — 5 screens with bottom nav, idle income tick, build queue with timestamp-based progression, weekly leaderboard, anti-whale economy, cosmetic shop, premium stub, fresh schema migration
 
 ## Files
-- `/app/frontend/public/index.html` — full app
-- `/app/frontend/public/service-worker.js` — v4 cache, network-first navigation
+- `/app/frontend/public/index.html` — full V1 app (1230 lines)
+- `/app/frontend/public/service-worker.js` — v6 cache, network-first navigation
 - `/app/frontend/public/manifest.json` — PWA manifest
 - `/app/frontend/public/icon-{192,512}.png`, `apple-touch-icon.png`
 - `/app/frontend/src/App.js` — empty React shell
 
 ## Important Notes
-- Geolocation requires HTTPS — works on `*.preview.emergentagent.com` ✓
-- iOS Safari prompts for location permission on first call. If denied, user must enable in Settings → Privacy.
-- Distance to closest gym is logged to console when `TEST_BIG_RADIUS = true` for debugging.
-- Existing user docs in Firestore won't have `lastGym`/`lastCharacter` until first GPS check-in (handled defensively with `||` fallbacks).
+- Existing test users get auto-wiped to fresh V1 schema on next login (`schemaVersion !== 1` triggers reset).
+- Idle income calculated from `(now - lastIncomeTick) / INCOME_TICK_MS * npcs * 100` — accumulates while app closed.
+- Build queue progresses passively from `startTime` timestamp — closes app, reopens, build is wherever elapsed time put it.
+- Weekly reset checks `weekStart < lastSunday` on each load.
+- Leaderboard query: `orderBy weeklyCash desc, limit 100`. Highlights current user with cyan border.
+- GPS still has iframe detection + test override modal (any of 5 PUBLIC_GYMS pickable in TEST_BIG_RADIUS mode).
 
-## Backlog (P1/P2)
-- User-submitted custom build images (replace SVG silhouettes with reference photos when user sends them)
-- "Request your gym" form to submit new gyms to PUBLIC_GYMS (admin-approved)
+## V1 NOT BUILT (per spec)
+Squad mode, water tracker, voice notes, multiple worlds, cars/houses, real payments, NPC build queues, weekly leaderboard reset job (uses client-side check on load).
+
+## Backlog (V1.1+)
+- Real Stripe / Apple IAP for Prince purchase
+- More characters (rockstar, ninja, etc.)
+- Cosmetic preview before buy
+- Push notifications when build completes
+- Squad mode (deferred from earlier)
+- User-uploaded character PNGs (replace SVG silhouettes)
 - Streak-share milestone posters
-- Push notifications for streak reminders
-- Squad leaderboard
 
 ## Next Action Items
-- User hard-refresh (Cmd/Ctrl+Shift+R) or relaunch PWA to pick up v4
-- User to test: Build mode → tap Check In → grant location → see character modal → pick character → streak/build advances + gym banner appears
-- User can send reference images in next message to customize body/car art
-- Flip `TEST_FAST_TIME = false` and `TEST_BIG_RADIUS = false` before App Store submit
+- User: hard-refresh (or close+reopen PWA), sign up fresh user
+- Test: check-in → +5 NPCs path → world screen shows walking NPCs → cash accumulates
+- Test: check-in → New Character → Tank → wait 30s → claim → equip → portfolio shows 2 chars
+- Test: leaderboard renders top 100 by weeklyCash
+- Once happy, flip both `TEST_FAST_TIME` and `TEST_BIG_RADIUS` to `false`
+- User can upload custom character PNG art in next message to replace SVG silhouettes
