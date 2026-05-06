@@ -144,6 +144,8 @@ button:active:not(:disabled){transform:scale(0.97)}
 button:disabled{background:#2a1a3d;color:#6a5a7d;cursor:not-allowed;box-shadow:none;text-shadow:none}
 .btn-solo{background:linear-gradient(135deg,var(--gold2) 0%, var(--purple) 100%);box-shadow:0 0 20px rgba(0,240,255,0.4), 0 4px 16px rgba(0,0,0,0.4)}
 .btn-solo:hover:not(:disabled){box-shadow:0 0 30px rgba(0,240,255,0.6), 0 4px 20px rgba(0,0,0,0.4)}
+.btn-build{background:linear-gradient(135deg,var(--gold2) 0%, var(--magenta) 100%);box-shadow:0 0 22px rgba(0,240,255,0.5), 0 4px 16px rgba(0,0,0,0.4)}
+.btn-build:hover:not(:disabled){box-shadow:0 0 36px rgba(255,16,240,0.6), 0 4px 20px rgba(0,0,0,0.4)}
 .btn-secondary{background:var(--input);color:var(--text);border:1px solid var(--border);box-shadow:0 0 10px rgba(255,0,110,0.15)}
 .btn-secondary:hover:not(:disabled){background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.1));box-shadow:0 0 15px rgba(255,0,110,0.3)}
 .btn-small{width:auto;padding:8px 14px;font-size:11px;margin:0;letter-spacing:1.5px}
@@ -354,7 +356,7 @@ let theme = localStorage.getItem('theme') || 'dark';
 document.documentElement.setAttribute('data-theme', theme);
 
 // ===== TEST FLAGS — flip BOTH to false before App Store submit =====
-const APP_VERSION = 'v4.2026-01-r5-fix-quote';
+const APP_VERSION = 'v5.2026-01-r6-build-gate';
 const TEST_FAST_TIME = true;   // 30 seconds = 1 day (vs 24-hour cooldown)
 const TEST_BIG_RADIUS = true;  // 3-mile gym radius (vs 200m prod)
 
@@ -596,15 +598,18 @@ async function loadUserData() {
 }
 
 let timeTickInterval = null;
+let lastSeenDayKey = null;
 function startTimeTick() {
   if (timeTickInterval) clearInterval(timeTickInterval);
+  lastSeenDayKey = getDayKey();
   timeTickInterval = setInterval(() => {
     const el = document.getElementById('timeNow');
     if (el) el.textContent = formatTimeEST();
-    // Auto-refresh dashboard when day-bucket flips so check-in re-enables
-    const btn = document.getElementById('checkInBtn');
-    if (btn && userData && userData.lastCheckIn !== getDayKey() && btn.disabled) {
-      showDashboard();
+    // Day-bucket flipped → re-render so check-in & build buttons re-enable
+    const nowKey = getDayKey();
+    if (nowKey !== lastSeenDayKey) {
+      lastSeenDayKey = nowKey;
+      if (userData) showDashboard();
     }
   }, 1000);
 }
@@ -663,9 +668,30 @@ function renderBuildCard() {
   const stage = userData.buildStage || 0;
   const total = BUILD_TOTAL;
   const buildImg = stage > 0 ? getBuildSVG(userData.buildType, Math.min(stage, total)) : null;
+  const today = getDayKey();
+  const checkedToday = userData.lastCheckIn === today;
+  const builtToday = userData.lastBuildAt === today;
+  const buildComplete = stage >= total;
+
+  let btnLabel, btnDisabled, btnClass = '';
+  if (buildComplete) {
+    btnLabel = '🎉 Build Complete';
+    btnDisabled = true;
+  } else if (!checkedToday) {
+    btnLabel = '🔒 Check In First';
+    btnDisabled = true;
+  } else if (builtToday) {
+    btnLabel = '✓ Built · Wait ' + (TEST_FAST_TIME ? '30s' : 'Tomorrow');
+    btnDisabled = true;
+  } else {
+    btnLabel = `🔨 Build Stage ${stage + 1}/${total}`;
+    btnDisabled = false;
+    btnClass = 'btn-build';
+  }
+
   return `<div class="card">
     <div class="label">
-      Dream Build · ${userData.build.toUpperCase()}
+      <span>Dream Build · ${userData.build.toUpperCase()}</span>
       <div class="build-actions">
         <button class="btn-small btn-secondary" onclick="window.showBuildModal()" data-testid="change-build-button">Change</button>
         <button class="btn-small reset-btn" onclick="window.resetBuild()" data-testid="reset-build-button">Reset</button>
@@ -674,9 +700,10 @@ function renderBuildCard() {
     <div class="build-container">
       ${buildImg
         ? `<img src="${buildImg}" class="build-reveal" alt="build stage ${stage}">`
-        : '<div class="build-empty">Check in to start building</div>'}
+        : '<div class="build-empty">Check in & press Build to start</div>'}
     </div>
     <div class="build-progress">${stage}/${total} ${TEST_FAST_TIME ? 'STAGES' : 'DAYS'}</div>
+    <button id="buildBtn" class="${btnClass}" ${btnDisabled ? 'disabled' : ''} onclick="window.advanceBuild()" data-testid="advance-build-button">${btnLabel}</button>
   </div>`;
 }
 
@@ -903,24 +930,57 @@ async function allowCheckIn(charId, npcId, gymName) {
     lastGym: gymName || null,
     lastCharacter: charId || npcId || null
   };
-  if (mode === 'build' && (userData.buildStage || 0) < BUILD_TOTAL) {
-    updates.buildStage = (userData.buildStage || 0) + 1;
-  }
+  // NOTE: buildStage is NO LONGER auto-advanced here. Pressing the Build button does that.
   try {
     await updateDoc(doc(db, 'users', currentUser.uid), updates);
     userData = { ...userData, ...updates };
     const charName = charId || npcId ? ' as ' + getCharLabel(charId || npcId) : '';
     const gymPart = gymName ? ' @ ' + gymName : '';
-    toast(`+1 Day${gymPart}${charName}!`);
+    const hasBuild = userData.build && userData.buildType && mode === 'build';
+    const canBuild = hasBuild && (userData.buildStage || 0) < BUILD_TOTAL;
+    toast(`+1 Day${gymPart}${charName}!${canBuild ? ' Now press BUILD' : ''}`);
     showDashboard();
   } catch (e) { toast('Check-in failed: ' + e.message); }
 }
 
+// Press the Build button to actually advance the build stage (gated by check-in)
+window.advanceBuild = async () => {
+  const today = getDayKey();
+  if (userData.lastCheckIn !== today) {
+    toast('Check in first to unlock building');
+    return;
+  }
+  if (userData.lastBuildAt === today) {
+    toast('Already built today — wait ' + (TEST_FAST_TIME ? '30s' : 'tomorrow'));
+    return;
+  }
+  if ((userData.buildStage || 0) >= BUILD_TOTAL) {
+    toast('Build complete! Reset to start over');
+    return;
+  }
+  const newStage = (userData.buildStage || 0) + 1;
+  try {
+    await updateDoc(doc(db, 'users', currentUser.uid), {
+      buildStage: newStage,
+      lastBuildAt: today
+    });
+    userData.buildStage = newStage;
+    userData.lastBuildAt = today;
+    if (newStage >= BUILD_TOTAL) {
+      toast(`🎉 BUILD COMPLETE! ${newStage}/${BUILD_TOTAL}`);
+    } else {
+      toast(`🔨 Stage ${newStage}/${BUILD_TOTAL}!`);
+    }
+    showDashboard();
+  } catch (e) { toast('Build failed: ' + e.message); }
+};
+
 window.resetBuild = async () => {
   if (!confirm('Reset your build progress to 0? Your streak stays.')) return;
   try {
-    await updateDoc(doc(db, 'users', currentUser.uid), { buildStage: 0 });
+    await updateDoc(doc(db, 'users', currentUser.uid), { buildStage: 0, lastBuildAt: null });
     userData.buildStage = 0;
+    userData.lastBuildAt = null;
     toast('Build reset');
     showDashboard();
   } catch (e) { toast('Reset failed: ' + e.message); }
