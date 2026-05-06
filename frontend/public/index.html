@@ -161,8 +161,9 @@ input::placeholder{color:var(--text2)}
 .build-name{font-family:'Audiowide',sans-serif;font-size:18px;color:var(--gold2);text-align:center;letter-spacing:3px;margin:6px 0;text-shadow:0 0 10px rgba(0,240,255,0.5)}
 .build-portrait{display:flex;justify-content:center;margin:12px 0}
 .char-portrait-wrap{position:relative;width:160px;height:240px;background:linear-gradient(180deg,rgba(255,0,110,0.06),rgba(0,240,255,0.04));border:1px solid rgba(255,0,110,0.3);border-radius:10px;overflow:hidden;box-shadow:0 0 20px rgba(255,0,110,0.2)}
-.char-portrait-svg{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.char-portrait-svg svg{width:100%;height:100%}
+.char-portrait-svg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#0a0413}
+.char-portrait-svg svg, .char-portrait-svg .char-img{width:100%;height:100%}
+.char-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .char-portrait-mask{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg, rgba(10,4,19,0.7) 0%, var(--bg) 30%, var(--bg) 100%);border-top:2px solid var(--gold);box-shadow:0 -4px 16px rgba(255,0,110,0.5);transition:height 0.6s ease-out}
 .char-portrait-mask::before{content:'';position:absolute;top:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--magenta),var(--gold),transparent);animation:scan 2s ease-in-out infinite}
 @keyframes scan{0%,100%{opacity:0.4}50%{opacity:1}}
@@ -179,8 +180,9 @@ input::placeholder{color:var(--text2)}
 .world-stage::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background-image:linear-gradient(rgba(255,0,110,0.18) 1px,transparent 1px);background-size:100% 14px;opacity:0.7;animation:gridPulse 4s ease-in-out infinite}
 @keyframes gridPulse{0%,100%{opacity:0.4}50%{opacity:0.8}}
 .world-sun{position:absolute;left:50%;top:30%;width:140px;height:140px;transform:translate(-50%,-50%);background:radial-gradient(circle, var(--magenta) 0%, var(--gold) 50%, transparent 70%);border-radius:50%;filter:blur(2px);opacity:0.7;z-index:1}
-.world-character{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:140px;height:200px;z-index:3;animation:idleBob 3s ease-in-out infinite}
+.world-character{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:160px;height:240px;z-index:3;animation:idleBob 3s ease-in-out infinite}
 .world-character svg{width:100%;height:100%;filter:drop-shadow(0 0 16px rgba(255,0,110,0.6))}
+.world-character .char-img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:8px;box-shadow:0 0 22px rgba(255,0,110,0.5)}
 @keyframes idleBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
 .world-npcs{position:absolute;left:0;right:0;bottom:6%;height:30px;z-index:2;pointer-events:none}
 .world-npc{position:absolute;bottom:0;width:6px;height:14px;background:linear-gradient(180deg,var(--gold2),var(--purple));border-radius:2px;box-shadow:0 0 6px rgba(0,240,255,0.6);animation:walkRight var(--dur,8s) linear infinite;animation-delay:var(--delay,0s)}
@@ -197,7 +199,8 @@ input::placeholder{color:var(--text2)}
 .shop-tab{flex:1;padding:10px;background:var(--input);border:1px solid rgba(255,0,110,0.3);color:var(--text2);font-family:'Audiowide',sans-serif;font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:8px;text-transform:uppercase;text-align:center;box-shadow:none;text-shadow:none;margin:0}
 .shop-tab.active{background:linear-gradient(135deg,var(--gold),var(--magenta));color:#fff;border-color:var(--gold);box-shadow:0 0 16px rgba(255,0,110,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4)}
 .shop-item{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.25);border-radius:10px}
-.shop-item-icon{width:54px;height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.1));border-radius:10px;border:1px solid rgba(255,0,110,0.3)}
+.shop-item-icon{width:64px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:30px;background:#0a0413;border-radius:10px;border:1px solid rgba(255,0,110,0.3);overflow:hidden}
+.shop-item-icon .char-img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .shop-item-info{flex:1}
 .shop-item-name{font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:1.5px;color:#fff;margin-bottom:2px}
 .shop-item-desc{font-size:11px;color:var(--text2);letter-spacing:0.5px;line-height:1.3}
@@ -210,8 +213,8 @@ input::placeholder{color:var(--text2)}
 .port-char{background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all 0.2s}
 .port-char:hover{border-color:var(--gold2);box-shadow:0 0 14px rgba(0,240,255,0.3);transform:translateY(-2px)}
 .port-char.active{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.08));box-shadow:0 0 20px rgba(255,0,110,0.4)}
-.port-char-svg{width:100%;height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
-.port-char-svg svg{width:auto;height:100%;filter:drop-shadow(0 0 8px rgba(255,0,110,0.4))}
+.port-char-svg{width:100%;height:160px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;background:#0a0413;border-radius:6px;overflow:hidden}
+.port-char-svg svg, .port-char-svg .char-img{height:100%;width:100%;object-fit:cover;object-position:center top}
 .port-char-name{font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold2);margin-bottom:4px}
 .port-char-equipped{font-size:9px;color:var(--gold);letter-spacing:1.5px;background:rgba(255,0,110,0.15);padding:2px 6px;border-radius:3px;display:inline-block}
 
@@ -240,8 +243,8 @@ input::placeholder{color:var(--text2)}
 .char-pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
 .char-pick{padding:10px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;cursor:pointer;text-align:center;transition:all 0.2s}
 .char-pick:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(255,0,110,0.4);transform:translateY(-2px)}
-.char-pick-svg{width:100%;height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
-.char-pick-svg svg{width:auto;height:100%;filter:drop-shadow(0 0 8px rgba(255,0,110,0.4))}
+.char-pick-svg{width:100%;height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;background:#0a0413;border-radius:6px;overflow:hidden}
+.char-pick-svg svg, .char-pick-svg .char-img{height:100%;width:100%;object-fit:cover;object-position:center top}
 .char-pick-name{font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold2)}
 
 /* Build complete celebration */
@@ -249,8 +252,9 @@ input::placeholder{color:var(--text2)}
 .celebrate-content{text-align:center;animation:dropIn 0.6s ease-out}
 .celebrate-title{font-family:'Audiowide',sans-serif;font-size:36px;background:linear-gradient(135deg,var(--gold),var(--magenta),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;filter:drop-shadow(0 0 20px var(--gold));margin-bottom:8px}
 .celebrate-sub{font-size:11px;letter-spacing:4px;color:var(--gold2);text-transform:uppercase;margin-bottom:24px}
-.celebrate-portrait{width:200px;height:300px;margin:0 auto 20px}
+.celebrate-portrait{width:200px;height:300px;margin:0 auto 20px;background:#0a0413;border-radius:10px;overflow:hidden}
 .celebrate-portrait svg{width:100%;height:100%;filter:drop-shadow(0 0 30px rgba(255,0,110,0.8))}
+.celebrate-portrait .char-img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .celebrate-actions{display:flex;gap:10px;max-width:340px;margin:0 auto}
 .confetti{position:absolute;width:8px;height:8px;background:var(--gold);animation:confettiFall 3s linear infinite}
 @keyframes confettiFall{0%{transform:translateY(-20vh) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
@@ -291,8 +295,8 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 // ===== CONFIG =====
-const APP_VERSION = 'v6.2026-01-r2-bright';
-const SCHEMA_VERSION = 1;
+const APP_VERSION = 'v6.2026-01-r3-chars';
+const SCHEMA_VERSION = 2;
 const TEST_FAST_TIME = true;   // 30s = 1 day, 10s = 1 build stage, 1.25s = 1 game-hour
 const TEST_BIG_RADIUS = true;  // 3-mile radius (vs 200m prod)
 
@@ -316,20 +320,14 @@ const PUBLIC_GYMS = [
   { name: "Gold's Gym",               lat: 40.713, lng: -74.006 }
 ];
 
-// SVG character silhouettes — placeholder Miami Vice style. User will swap these for real PNGs later.
-function svgRookie() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="100" cy="40" r="26" fill="url(#rk)"/><rect x="80" y="35" width="40" height="10" fill="#0a0413" rx="2"/><path d="M70 70 L130 70 L138 110 L130 160 L70 160 L62 110 Z" fill="url(#rk)"/><rect x="60" y="100" width="14" height="60" rx="4" fill="url(#rk)"/><rect x="126" y="100" width="14" height="60" rx="4" fill="url(#rk)"/><rect x="74" y="160" width="22" height="80" fill="url(#rk)"/><rect x="104" y="160" width="22" height="80" fill="url(#rk)"/><rect x="68" y="240" width="34" height="14" rx="3" fill="#0a0413"/><rect x="98" y="240" width="34" height="14" rx="3" fill="#0a0413"/></svg>`; }
-
-function svgTank() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#9d4edd"/></linearGradient></defs><circle cx="100" cy="38" r="28" fill="url(#tk)"/><path d="M60 70 L140 70 L156 116 L150 168 L50 168 L44 116 Z" fill="url(#tk)"/><ellipse cx="42" cy="120" rx="18" ry="40" fill="url(#tk)"/><ellipse cx="158" cy="120" rx="18" ry="40" fill="url(#tk)"/><circle cx="38" cy="170" r="14" fill="url(#tk)"/><circle cx="162" cy="170" r="14" fill="url(#tk)"/><rect x="68" y="168" width="28" height="80" fill="url(#tk)"/><rect x="104" y="168" width="28" height="80" fill="url(#tk)"/><path d="M75 140 Q100 152 125 140" stroke="#0a0413" stroke-width="2" fill="none"/><rect x="62" y="248" width="38" height="16" rx="3" fill="#0a0413"/><rect x="100" y="248" width="38" height="16" rx="3" fill="#0a0413"/></svg>`; }
-
-function svgShredder() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="100" cy="38" r="24" fill="url(#sh)"/><path d="M75 65 L125 65 L138 105 L130 165 L70 165 L62 105 Z" fill="url(#sh)"/><rect x="58" y="95" width="12" height="60" rx="4" fill="url(#sh)" transform="rotate(-8 64 125)"/><rect x="130" y="95" width="12" height="60" rx="4" fill="url(#sh)" transform="rotate(8 136 125)"/><line x1="100" y1="105" x2="100" y2="165" stroke="#0a0413" stroke-width="2"/><line x1="80" y1="120" x2="120" y2="120" stroke="#0a0413" stroke-width="1.5"/><line x1="80" y1="135" x2="120" y2="135" stroke="#0a0413" stroke-width="1.5"/><line x1="80" y1="150" x2="120" y2="150" stroke="#0a0413" stroke-width="1.5"/><rect x="76" y="165" width="22" height="80" fill="url(#sh)"/><rect x="102" y="165" width="22" height="80" fill="url(#sh)"/><rect x="70" y="245" width="34" height="14" rx="3" fill="#0a0413"/><rect x="100" y="245" width="34" height="14" rx="3" fill="#0a0413"/></svg>`; }
-
-function svgPrince() { return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd700"/><stop offset="0.5" stop-color="#ff006e"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><polygon points="80,18 90,8 100,18 110,8 120,18 116,30 84,30" fill="#ffd700"/><circle cx="100" cy="42" r="24" fill="url(#pr)"/><path d="M70 70 L130 70 L142 112 L132 165 L68 165 L58 112 Z" fill="url(#pr)"/><rect x="56" y="100" width="14" height="64" rx="4" fill="url(#pr)"/><rect x="130" y="100" width="14" height="64" rx="4" fill="url(#pr)"/><circle cx="100" cy="100" r="6" fill="#ffd700"/><circle cx="100" cy="118" r="5" fill="#ffd700"/><circle cx="100" cy="135" r="4" fill="#ffd700"/><rect x="74" y="165" width="22" height="80" fill="url(#pr)"/><rect x="104" y="165" width="22" height="80" fill="url(#pr)"/><rect x="68" y="245" width="34" height="14" rx="3" fill="#ffd700"/><rect x="98" y="245" width="34" height="14" rx="3" fill="#ffd700"/></svg>`; }
-
+// Character images live at /char-{id}.jpg in public folder.
+// Free: Chris (gym trainer), Sofia (gym trainer)
+// Premium: Fabio, Nora (Coming Soon — IRL $ unlocks only)
 const CHARACTERS = {
-  rookie:   { name: 'Rookie',   tier: 'free',    svg: svgRookie },
-  tank:     { name: 'Tank',     tier: 'free',    svg: svgTank },
-  shredder: { name: 'Shredder', tier: 'free',    svg: svgShredder },
-  prince:   { name: 'Prince',   tier: 'premium', svg: svgPrince, price: 9.99 }
+  chris:  { name: 'Chris',  tier: 'free',    img: '/char-chris.jpg', tagline: 'Gym Trainer' },
+  sofia:  { name: 'Sofia',  tier: 'free',    img: '/char-sofia.jpg', tagline: 'Gym Trainer' },
+  fabio:  { name: 'Fabio',  tier: 'premium', img: '/char-fabio.jpg', price: 9.99, tagline: 'Beach Mode' },
+  nora:   { name: 'Nora',   tier: 'premium', img: '/char-nora.jpg',  price: 9.99, tagline: 'Beach Mode' }
 };
 
 const COSMETICS = [
@@ -382,6 +380,11 @@ function escapeHtml(s){return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp
 function getInitials(n){if(!n)return'??';return n.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2)}
 function fmtCash(n){if(n>=1e9)return (n/1e9).toFixed(1)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return Math.floor(n).toString()}
 function isInIframe(){try{return window.self!==window.top}catch(e){return true}}
+function charImg(charKey, cls){
+  const c = CHARACTERS[charKey];
+  if (!c) return '';
+  return `<img src="${c.img}" alt="${escapeHtml(c.name)}" class="${cls || 'char-img'}" loading="lazy">`;
+}
 
 function getWeekStart(date){
   const d = date ? new Date(date) : new Date();
@@ -430,8 +433,8 @@ function freshUser(name) {
     name: name || (currentUser.email || 'Player').split('@')[0],
     npcs: 0,
     cash: 0,
-    characters: ['rookie'],
-    activeCharacter: 'rookie',
+    characters: [],            // empty — must build first character via gym check-in
+    activeCharacter: null,
     activeBuild: null,
     lastCheckIn: 0,
     lastGym: null,
@@ -544,7 +547,7 @@ function showBuildCompleteCelebration(charName) {
     <div class="celebrate-content">
       <div class="celebrate-title">BUILD COMPLETE</div>
       <div class="celebrate-sub">${escapeHtml(char.name)} unlocked</div>
-      <div class="celebrate-portrait">${char.svg()}</div>
+      <div class="celebrate-portrait">${charImg(charName)}</div>
       <div class="celebrate-actions">
         <button class="btn-secondary" onclick="window.equipLater()" data-testid="equip-later">Equip Later</button>
         <button onclick="window.equipNow('${charName}')" data-testid="equip-now">Equip Now</button>
@@ -709,7 +712,7 @@ function renderBuildQueue() {
       <div class="build-name">${escapeHtml(charName)}</div>
       <div class="build-portrait">
         <div class="char-portrait-wrap">
-          <div class="char-portrait-svg">${char ? char.svg() : ''}</div>
+          <div class="char-portrait-svg">${charImg(ab.name)}</div>
           <div class="char-portrait-mask" style="height:${maskPct}%"></div>
         </div>
       </div>
@@ -856,7 +859,7 @@ window.pickCharReward = () => {
         <div class="char-pick-grid">
           ${lockedFree.map(k => `
             <div class="char-pick" onclick="window.startBuild('${k}')" data-testid="pick-${k}">
-              <div class="char-pick-svg">${CHARACTERS[k].svg()}</div>
+              <div class="char-pick-svg">${charImg(k)}</div>
               <div class="char-pick-name">${escapeHtml(CHARACTERS[k].name)}</div>
             </div>
           `).join('')}
@@ -940,16 +943,19 @@ function renderDripShop() {
 }
 
 function renderPremiumShop() {
+  const premiumChars = Object.entries(CHARACTERS).filter(([k, c]) => c.tier === 'premium');
   return `
-    <div class="shop-item">
-      <div class="shop-item-icon">👑</div>
-      <div class="shop-item-info">
-        <div class="shop-item-name">Prince <span class="premium-tag">Premium</span></div>
-        <div class="shop-item-desc">Unlocks Prince character (still requires 3-stage gym build after purchase). No income boost. No build skip.</div>
-        <div class="shop-item-price">$9.99 USD <span class="coming-soon-tag">Coming Soon</span></div>
+    ${premiumChars.map(([k, c]) => `
+      <div class="shop-item">
+        <div class="shop-item-icon" style="padding:0;overflow:hidden">${charImg(k, 'char-img')}</div>
+        <div class="shop-item-info">
+          <div class="shop-item-name">${escapeHtml(c.name)} <span class="premium-tag">Premium</span></div>
+          <div class="shop-item-desc">${escapeHtml(c.tagline || '')}. Unlocks ${escapeHtml(c.name)} character (still requires 3-stage gym build after purchase). No income boost. No build skip.</div>
+          <div class="shop-item-price">$${c.price.toFixed(2)} USD <span class="coming-soon-tag">Coming Soon</span></div>
+        </div>
+        <button disabled onclick="window.premiumComingSoon()" data-testid="buy-${k}">Soon</button>
       </div>
-      <button disabled onclick="window.premiumComingSoon()" data-testid="buy-prince">Soon</button>
-    </div>
+    `).join('')}
     <div style="text-align:center;color:var(--text2);font-size:10px;letter-spacing:2px;line-height:1.6;padding:18px 14px;border:1px dashed rgba(255,0,110,0.2);border-radius:8px;margin-top:8px">
       IRL $ unlocks BASE items only.<br>NEVER pay-to-win. NEVER skip gym.<br>v1.1 will enable real purchases.
     </div>
@@ -976,7 +982,7 @@ window.buyCosmetic = async (id) => {
 
 // ===== WORLD SCREEN =====
 function renderWorldScreen() {
-  const activeChar = CHARACTERS[userData.activeCharacter] || CHARACTERS.rookie;
+  const activeChar = userData.activeCharacter ? CHARACTERS[userData.activeCharacter] : null;
   const npcCount = Math.min(userData.npcs || 0, 20); // visual cap
   let npcEls = '';
   for (let i = 0; i < npcCount; i++) {
@@ -994,29 +1000,31 @@ function renderWorldScreen() {
     </div>
     <div class="world-stage" data-testid="world-stage">
       <div class="world-sun"></div>
-      <div class="world-character">${activeChar.svg()}</div>
+      <div class="world-character">${userData.activeCharacter ? charImg(userData.activeCharacter) : '<div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--text2);font-family:Audiowide,sans-serif;font-size:11px;letter-spacing:2px;text-align:center;padding:20px">No character yet<br>Visit gym to build</div>'}</div>
       ${hasBench ? '<div style="position:absolute;left:20px;bottom:14px;width:50px;height:18px;background:linear-gradient(180deg,var(--gold2),#0096c7);border-radius:3px;box-shadow:0 0 12px rgba(0,240,255,0.6);z-index:2"></div>' : ''}
       <div class="world-npcs">${npcEls}</div>
     </div>
-    <div style="text-align:center;color:var(--text2);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700">Active: ${escapeHtml(activeChar.name)}</div>
+    <div style="text-align:center;color:var(--text2);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700">${activeChar ? 'Active: ' + escapeHtml(activeChar.name) : 'No active character'}</div>
   `;
 }
 
 // ===== PORTFOLIO SCREEN =====
 function renderPortfolioScreen() {
   const owned = userData.characters || [];
-  const grid = owned.map(k => {
-    const c = CHARACTERS[k];
-    if (!c) return '';
-    const isActive = userData.activeCharacter === k;
-    return `
-      <div class="port-char ${isActive ? 'active' : ''}" onclick="window.equipFromPortfolio('${k}')" data-testid="port-${k}">
-        <div class="port-char-svg">${c.svg()}</div>
-        <div class="port-char-name">${escapeHtml(c.name)}</div>
-        ${isActive ? '<div class="port-char-equipped">EQUIPPED</div>' : '<div style="font-size:9px;color:var(--text2);letter-spacing:1.5px">TAP TO EQUIP</div>'}
-      </div>
-    `;
-  }).join('');
+  const grid = owned.length === 0
+    ? '<div class="empty-state" style="padding:40px 20px">No characters yet —<br>visit the gym to build your first</div>'
+    : owned.map(k => {
+        const c = CHARACTERS[k];
+        if (!c) return '';
+        const isActive = userData.activeCharacter === k;
+        return `
+          <div class="port-char ${isActive ? 'active' : ''}" onclick="window.equipFromPortfolio('${k}')" data-testid="port-${k}">
+            <div class="port-char-svg">${charImg(k)}</div>
+            <div class="port-char-name">${escapeHtml(c.name)}</div>
+            ${isActive ? '<div class="port-char-equipped">EQUIPPED</div>' : '<div style="font-size:9px;color:var(--text2);letter-spacing:1.5px">TAP TO EQUIP</div>'}
+          </div>
+        `;
+      }).join('');
   return `
     ${renderCashBar()}
     <div class="card">
@@ -1024,12 +1032,11 @@ function renderPortfolioScreen() {
       <div class="stat-row"><span>Total Cash</span><span class="stat-val">$${fmtCash(userData.cash || 0)}</span></div>
       <div class="stat-row"><span>Weekly Cash</span><span class="stat-val">$${fmtCash(userData.weeklyCash || 0)}</span></div>
       <div class="stat-row"><span>NPCs</span><span class="stat-val">${userData.npcs || 0}/${NPC_CAP}</span></div>
-      <div class="stat-row"><span>Cash / Hr</span><span class="stat-val">$${fmtCash((userData.npcs || 0) * CASH_PER_NPC_PER_HOUR)}</span></div>
       <div class="stat-row"><span>Cosmetics Owned</span><span class="stat-val">${Object.values(userData.cosmetics || {}).reduce((a,b)=>a+(b?.length||0),0)}</span></div>
     </div>
     <div class="card">
-      <div class="label">Characters (${owned.length}/4)</div>
-      <div class="portfolio-grid" data-testid="portfolio-grid">${grid}</div>
+      <div class="label">Characters (${owned.length}/${Object.keys(CHARACTERS).length})</div>
+      ${owned.length === 0 ? grid : `<div class="portfolio-grid" data-testid="portfolio-grid">${grid}</div>`}
     </div>
   `;
 }
