@@ -354,7 +354,7 @@ let theme = localStorage.getItem('theme') || 'dark';
 document.documentElement.setAttribute('data-theme', theme);
 
 // ===== TEST FLAGS — flip BOTH to false before App Store submit =====
-const APP_VERSION = 'v4.2026-01-r3-gps';
+const APP_VERSION = 'v4.2026-01-r4-gps-iframe';
 const TEST_FAST_TIME = true;   // 30 seconds = 1 day (vs 24-hour cooldown)
 const TEST_BIG_RADIUS = true;  // 3-mile gym radius (vs 200m prod)
 
@@ -722,6 +722,10 @@ function renderChatCard() {
 // Solo mode: skip GPS gating (it's a personal/private mode)
 // Build mode: must be within RADIUS_METERS of a PUBLIC_GYMS entry → pick character → streak/build increment
 
+function isInIframe() {
+  try { return window.self !== window.top; } catch (e) { return true; }
+}
+
 window.checkIn = () => {
   if (mode === 'solo') {
     // Solo mode keeps the simple instant check-in (no gym required)
@@ -730,17 +734,80 @@ window.checkIn = () => {
   return checkInAtGym();
 };
 
+// Manual location override — only available in TEST_BIG_RADIUS mode
+window.useTestLocation = (gymIndex) => {
+  const gym = PUBLIC_GYMS[gymIndex];
+  if (!gym) return;
+  const o = document.querySelector('.modal-overlay');
+  if (o) o.remove();
+  console.log(`[GYES TEST] Manual override: pretending to be at ${gym.name}`);
+  showCharacterModal(gym, 0);
+};
+
+function showGpsHelpModal(reason) {
+  const inIframe = isInIframe();
+  const reasonText = {
+    'denied': 'Location permission was <b>denied</b>.',
+    'iframe': 'You are inside the Emergent preview <b>iframe</b>, which blocks GPS.',
+    'unavailable': 'Location is currently <b>unavailable</b>.',
+    'timeout': 'Location request <b>timed out</b>.',
+    'no-gps': '<b>Geolocation is not supported</b> on this device.',
+    'no-https': 'GPS requires <b>HTTPS</b>.'
+  }[reason] || 'Location could not be obtained.';
+
+  const openUrl = window.location.href.split('?')[0];
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)this.remove()">
+      <div class="modal" data-testid="gps-help-modal" style="max-width:420px">
+        <h3>📍 Location Blocked</h3>
+        <div style="font-size:13px;line-height:1.5;color:var(--text);margin-bottom:14px">
+          ${reasonText}
+        </div>
+        ${inIframe ? `
+          <div style="font-size:12px;color:var(--gold2);background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);padding:10px;border-radius:6px;margin-bottom:14px;line-height:1.5">
+            <b>Fix:</b> Open the app in its own tab — Emergent's preview iframe blocks GPS by browser policy.
+          </div>
+          <a href="${openUrl}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">
+            <button data-testid="open-new-tab-btn">🚀 Open in New Tab</button>
+          </a>
+        ` : `
+          <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px">
+            <b>Fix on iOS:</b> Settings → Safari → Location → Allow<br>
+            <b>Fix on Chrome:</b> Click the lock icon in URL bar → Site Settings → Location → Allow<br>
+            <b>Fix on PWA:</b> Long-press app icon → App Info → Permissions → Location
+          </div>
+        `}
+        ${TEST_BIG_RADIUS ? `
+          <div class="char-section" style="margin-top:18px">⚡ Test Override — pick a gym</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            ${PUBLIC_GYMS.map((g, i) => `<button class="btn-secondary" style="width:100%;text-align:left;padding:10px 14px;font-size:11px" onclick="window.useTestLocation(${i})" data-testid="test-loc-${i}">📍 ${escapeHtml(g.name)}</button>`).join('')}
+          </div>
+        ` : ''}
+        <button class="btn-secondary" style="margin-top:14px" onclick="document.querySelector('.modal-overlay').remove()" data-testid="gps-help-close">Close</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
 function checkInAtGym() {
   if (!navigator.geolocation) {
-    toast('Geolocation not supported on this device');
+    showGpsHelpModal('no-gps');
     return;
   }
   if (!window.isSecureContext) {
-    toast('GPS requires HTTPS — check the URL');
+    showGpsHelpModal('no-https');
     return;
   }
   const btn = document.getElementById('checkInBtn');
   if (btn) { btn.disabled = true; btn.textContent = '📡 Locating...'; }
+
+  // If we're in an iframe, GPS will likely fail silently or be denied — preempt with help
+  if (isInIframe()) {
+    if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
+    showGpsHelpModal('iframe');
+    return;
+  }
 
   navigator.geolocation.getCurrentPosition(pos => {
     const userLat = pos.coords.latitude;
@@ -762,17 +829,16 @@ function checkInAtGym() {
       if (btn) btn.textContent = '✓ At ' + closestGym.name;
       showCharacterModal(closestGym, Math.round(closestDist));
     } else {
-      toast('No gym within range. Request your gym');
+      toast(`No gym within ${TEST_BIG_RADIUS ? '3 miles' : '200m'} (closest: ${Math.round(closestDist)}m)`);
       if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
     }
   }, err => {
     console.error('[GYES GPS error]', err);
-    let msg = 'Enable location to check in';
-    if (err.code === 1) msg = 'Location permission denied';
-    else if (err.code === 2) msg = 'Location unavailable';
-    else if (err.code === 3) msg = 'Location request timed out';
-    toast(msg);
     if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
+    if (err.code === 1) showGpsHelpModal('denied');
+    else if (err.code === 2) showGpsHelpModal('unavailable');
+    else if (err.code === 3) showGpsHelpModal('timeout');
+    else toast('Location error: ' + err.message);
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 }
 
