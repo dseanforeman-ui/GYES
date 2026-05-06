@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GYES">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>GYES - Goal Yield Execution System</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -285,6 +288,38 @@ input::placeholder{color:var(--text2)}
 .modal h3{font-family:'Audiowide',sans-serif;color:var(--gold2);margin:0 0 16px 0;letter-spacing:2px;font-size:18px}
 .modal-actions{display:flex;gap:8px;margin-top:16px}
 .modal-actions button{margin:0}
+.char-section{font-size:10px;text-transform:uppercase;color:var(--gold2);letter-spacing:2.5px;margin:14px 0 8px 0;font-weight:700;text-align:center}
+.char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.char-btn{
+  width:100%;padding:10px 6px;margin:0;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:linear-gradient(160deg,var(--input),rgba(255,0,110,0.1));
+  border:1px solid rgba(255,0,110,0.3);
+  color:#fff;border-radius:8px;cursor:pointer;
+  font-size:10px;letter-spacing:1px;font-weight:700;text-transform:uppercase;
+  box-shadow:none;text-shadow:none;transition:all 0.2s;
+}
+.char-btn:hover{border-color:var(--gold);background:linear-gradient(160deg,rgba(255,0,110,0.2),rgba(0,240,255,0.1));box-shadow:0 0 14px rgba(255,0,110,0.4);transform:translateY(-2px)}
+.char-btn.npc-btn{border-color:rgba(0,240,255,0.3)}
+.char-btn.npc-btn:hover{border-color:var(--gold2);box-shadow:0 0 14px rgba(0,240,255,0.4)}
+.char-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:24px;filter:drop-shadow(0 0 8px rgba(255,0,110,0.5))}
+.char-icon svg{width:100%;height:100%}
+.gym-banner{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;margin:-6px 0 12px 0;
+  background:linear-gradient(135deg, rgba(0,240,255,0.15), rgba(255,0,110,0.1));
+  border:1px solid rgba(0,240,255,0.4);
+  border-radius:8px;font-size:12px;letter-spacing:1.5px;font-weight:700;
+}
+.gym-banner .pin{font-size:16px}
+.gym-banner .gym-name{color:var(--gold2);text-shadow:0 0 8px rgba(0,240,255,0.4)}
+.locating{
+  text-align:center;font-family:'Audiowide',sans-serif;color:var(--gold2);
+  letter-spacing:2px;padding:12px;font-size:12px;
+  text-shadow:0 0 10px rgba(0,240,255,0.5);
+  animation:pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.6}50%{opacity:1}}
 </style>
 </head>
 <body>
@@ -318,15 +353,59 @@ let mode = 'build';
 let theme = localStorage.getItem('theme') || 'dark';
 document.documentElement.setAttribute('data-theme', theme);
 
-// ===== TEST MODE: 1 day = 30 seconds (for verifying check-ins quickly) =====
-const TEST_MODE = true;
-const DAY_MS = TEST_MODE ? 30 * 1000 : 24 * 60 * 60 * 1000;
+// ===== TEST FLAGS — flip BOTH to false before App Store submit =====
+const APP_VERSION = 'v4.2026-01-r3-gps';
+const TEST_FAST_TIME = true;   // 30 seconds = 1 day (vs 24-hour cooldown)
+const TEST_BIG_RADIUS = true;  // 3-mile gym radius (vs 200m prod)
+
+const DAY_MS = TEST_FAST_TIME ? 30 * 1000 : 24 * 60 * 60 * 1000;
+const PROD_RADIUS_METERS = 200;
+const TEST_RADIUS_METERS = 4828; // ~3 miles
+const RADIUS_METERS = TEST_BIG_RADIUS ? TEST_RADIUS_METERS : PROD_RADIUS_METERS;
 const BUILD_TOTAL = 3; // 3 days to complete a build
 
-// Returns a unique key per "day" (per 30s in TEST_MODE, per calendar day otherwise)
+// Public gyms — only these locations qualify for check-in
+const PUBLIC_GYMS = [
+  { name: "Planet Fitness Wellington", lat: 26.655, lng: -80.227 },
+  { name: "LA Fitness Royal Palm",    lat: 26.812, lng: -80.120 },
+  { name: "Crunch Fitness",           lat: 26.705, lng: -80.058 },
+  { name: "24 Hour Fitness",          lat: 34.052, lng: -118.244 },
+  { name: "Gold's Gym",               lat: 40.713, lng: -74.006 }
+];
+
+// Characters & NPCs — picked at the moment of check-in
+const CHARACTERS = [
+  { id: 'trainer', name: 'Trainer', svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="30" cy="14" r="8" fill="url(#g1)"/><path d="M14 38 L46 38 L46 52 L14 52 Z M10 30 L20 30 L20 44 L10 44 Z M40 30 L50 30 L50 44 L40 44 Z" fill="url(#g1)"/></svg>` },
+  { id: 'fighter', name: 'Fighter', svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff006e"/><stop offset="1" stop-color="#00f0ff"/></linearGradient></defs><circle cx="30" cy="12" r="7" fill="url(#g2)"/><path d="M18 22 L42 22 L40 44 L20 44 Z" fill="url(#g2)"/><circle cx="10" cy="32" r="7" fill="#ff006e" stroke="#fff" stroke-width="1.5"/><circle cx="50" cy="32" r="7" fill="#ff006e" stroke="#fff" stroke-width="1.5"/></svg>` },
+  { id: 'racer',   name: 'Racer',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#ff10f0"/></linearGradient></defs><circle cx="34" cy="12" r="6" fill="url(#g3)"/><path d="M22 22 L38 22 L46 34 L40 38 L34 28 L30 38 L36 50 L30 52 L22 38 L18 30 Z" fill="url(#g3)"/><line x1="6" y1="20" x2="20" y2="22" stroke="#ff10f0" stroke-width="2" opacity="0.7"/><line x1="6" y1="26" x2="18" y2="28" stroke="#00f0ff" stroke-width="2" opacity="0.5"/></svg>` },
+  { id: 'lifter',  name: 'Lifter',  svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff10f0"/><stop offset="1" stop-color="#ff006e"/></linearGradient></defs><circle cx="30" cy="22" r="6" fill="url(#g4)"/><rect x="20" y="28" width="20" height="14" fill="url(#g4)"/><rect x="14" y="32" width="6" height="8" fill="url(#g4)"/><rect x="40" y="32" width="6" height="8" fill="url(#g4)"/><rect x="6" y="8" width="48" height="6" rx="2" fill="#fff"/><rect x="2" y="4" width="6" height="14" rx="1" fill="#ff006e"/><rect x="52" y="4" width="6" height="14" rx="1" fill="#ff006e"/></svg>` }
+];
+
+const NPCS = [
+  { id: 'coach',   name: 'Coach',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="14" r="7" fill="#00f0ff"/><path d="M18 24 L42 24 L42 48 L18 48 Z" fill="#00f0ff"/><rect x="22" y="30" width="16" height="14" fill="#0a0413" rx="1"/><line x1="24" y1="34" x2="36" y2="34" stroke="#00f0ff" stroke-width="1.5"/><line x1="24" y1="38" x2="36" y2="38" stroke="#00f0ff" stroke-width="1.5"/><line x1="24" y1="42" x2="32" y2="42" stroke="#00f0ff" stroke-width="1.5"/></svg>` },
+  { id: 'spotter', name: 'Spotter', svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="20" r="7" fill="#00f0ff"/><path d="M20 30 L40 30 L40 52 L20 52 Z" fill="#00f0ff"/><path d="M14 22 L20 32 L20 18 Z" fill="#00f0ff"/><path d="M46 22 L40 32 L40 18 Z" fill="#00f0ff"/><circle cx="12" cy="14" r="4" fill="#ff006e"/><circle cx="48" cy="14" r="4" fill="#ff006e"/></svg>` },
+  { id: 'rival',   name: 'Rival',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><polygon points="30,4 36,18 50,20 40,30 44,46 30,38 16,46 20,30 10,20 24,18" fill="#00f0ff" stroke="#ff006e" stroke-width="1.5"/><circle cx="24" cy="22" r="2" fill="#ff006e"/><circle cx="36" cy="22" r="2" fill="#ff006e"/></svg>` },
+  { id: 'squad',   name: 'Squad',   svg: `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="20" r="6" fill="#00f0ff"/><circle cx="46" cy="20" r="6" fill="#00f0ff"/><circle cx="30" cy="14" r="7" fill="#ff006e"/><path d="M4 30 L24 30 L22 50 L6 50 Z" fill="#00f0ff"/><path d="M36 30 L56 30 L54 50 L38 50 Z" fill="#00f0ff"/><path d="M20 24 L40 24 L42 50 L18 50 Z" fill="#ff006e"/></svg>` }
+];
+
+// Haversine distance in meters between two lat/lng points
+function getDistanceMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371e3;
+  const φ1 = lat1 * Math.PI/180;
+  const φ2 = lat2 * Math.PI/180;
+  const Δφ = (lat2-lat1) * Math.PI/180;
+  const Δλ = (lon2-lon1) * Math.PI/180;
+  const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
+            Math.cos(φ1) * Math.cos(φ2) *
+            Math.sin(Δλ/2) * Math.sin(Δλ/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c;
+}
+
+// Returns a unique key per "day" (per 30s in TEST_FAST_TIME, per calendar day otherwise)
 function getDayKey(date) {
   const d = date || new Date();
-  if (TEST_MODE) return 'b' + Math.floor(d.getTime() / DAY_MS);
+  if (TEST_FAST_TIME) return 'b' + Math.floor(d.getTime() / DAY_MS);
   return d.toDateString();
 }
 
@@ -368,7 +447,6 @@ function getBuildSVG(type, stage) {
     <line x1="0" y1="225" x2="400" y2="225" stroke="#ff006e" stroke-width="1" opacity="0.25"/>`;
 
   let parts = '';
-  if (type === 'car' && (arguments[0] === 'car') ) { /* keep */ }
 
   if (type === 'car') {
     // Discriminate fast vs moto via userData.build
@@ -546,7 +624,7 @@ function showDashboard() {
     </div>
     <div class="time-bar" data-testid="time-bar">
       <span class="time-now" id="timeNow">${formatTimeEST()}</span>
-      ${TEST_MODE ? '<span class="test-badge">TEST · 30s = 1 day</span>' : ''}
+      ${(TEST_FAST_TIME || TEST_BIG_RADIUS) ? `<span class="test-badge">${TEST_FAST_TIME ? '⚡30s=1d' : ''}${TEST_FAST_TIME && TEST_BIG_RADIUS ? ' · ' : ''}${TEST_BIG_RADIUS ? '📍3mi' : ''} · ${APP_VERSION}</span>` : `<span class="test-badge">${APP_VERSION}</span>`}
     </div>
     <div class="user-row">
       <div class="avatar-initials">${getInitials(userData.name)}</div>
@@ -559,8 +637,9 @@ function showDashboard() {
         <span class="mode-tag">${isSolo ? 'SOLO' : 'BUILD'}</span>
       </div>
       <div class="${isSolo ? 'streak-solo' : 'streak'}" data-testid="streak-count">${streak}</div>
+      ${userData.lastGym && userData.lastCheckIn === getDayKey() ? `<div class="gym-banner" data-testid="last-gym-banner"><span class="pin">📍</span><span>Today @ <span class="gym-name">${escapeHtml(userData.lastGym)}</span>${userData.lastCharacter ? ' as <span class="gym-name">' + escapeHtml(getCharLabel(userData.lastCharacter)) + '</span>' : ''}</span></div>` : ''}
       <button id="checkInBtn" ${checkedToday ? 'disabled' : ''} onclick="window.checkIn()" class="${isSolo ? 'btn-solo' : ''}" data-testid="check-in-button">
-        ${checkedToday ? '✓ Checked In · Wait ' + (TEST_MODE ? '30s' : 'Tomorrow') : 'Check In'}
+        ${checkedToday ? '✓ Checked In · Wait ' + (TEST_FAST_TIME ? '30s' : 'Tomorrow') : (isSolo ? 'Check In' : '📍 Check In at Gym')}
       </button>
     </div>
     ${!isSolo ? renderBuildCard() : ''}
@@ -597,7 +676,7 @@ function renderBuildCard() {
         ? `<img src="${buildImg}" class="build-reveal" alt="build stage ${stage}">`
         : '<div class="build-empty">Check in to start building</div>'}
     </div>
-    <div class="build-progress">${stage}/${total} ${TEST_MODE ? 'STAGES' : 'DAYS'}</div>
+    <div class="build-progress">${stage}/${total} ${TEST_FAST_TIME ? 'STAGES' : 'DAYS'}</div>
   </div>`;
 }
 
@@ -618,7 +697,7 @@ function renderWeekCard() {
   const week = Array(7).fill(0).map((_, i) => {
     const d = new Date(today);
     d.setDate(today.getDate() - today.getDay() + i);
-    const done = !TEST_MODE && userData.lastCheckIn === d.toDateString();
+    const done = !TEST_FAST_TIME && userData.lastCheckIn === d.toDateString();
     const isToday = d.toDateString() === today.toDateString();
     return `<div class="day ${done || (isToday && userData.lastCheckIn === getDayKey()) ? 'day-done' : ''}">${days[i]}</div>`;
   }).join('');
@@ -639,21 +718,131 @@ function renderChatCard() {
   </div>`;
 }
 
-window.checkIn = async () => {
+// ===== GPS Check-In Flow =====
+// Solo mode: skip GPS gating (it's a personal/private mode)
+// Build mode: must be within RADIUS_METERS of a PUBLIC_GYMS entry → pick character → streak/build increment
+
+window.checkIn = () => {
+  if (mode === 'solo') {
+    // Solo mode keeps the simple instant check-in (no gym required)
+    return allowCheckIn(null, null, null);
+  }
+  return checkInAtGym();
+};
+
+function checkInAtGym() {
+  if (!navigator.geolocation) {
+    toast('Geolocation not supported on this device');
+    return;
+  }
+  if (!window.isSecureContext) {
+    toast('GPS requires HTTPS — check the URL');
+    return;
+  }
+  const btn = document.getElementById('checkInBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '📡 Locating...'; }
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    const userLat = pos.coords.latitude;
+    const userLng = pos.coords.longitude;
+
+    let closestGym = null;
+    let closestDist = Infinity;
+    PUBLIC_GYMS.forEach(gym => {
+      const d = getDistanceMeters(userLat, userLng, gym.lat, gym.lng);
+      if (d < closestDist) { closestDist = d; closestGym = gym; }
+    });
+
+    if (TEST_BIG_RADIUS) {
+      console.log(`[GYES TEST_BIG_RADIUS] Your location: ${userLat.toFixed(5)}, ${userLng.toFixed(5)}`);
+      console.log(`[GYES TEST_BIG_RADIUS] Closest gym: ${closestGym?.name || 'none'} @ ${Math.round(closestDist)}m (radius: ${RADIUS_METERS}m)`);
+    }
+
+    if (closestDist < RADIUS_METERS) {
+      if (btn) btn.textContent = '✓ At ' + closestGym.name;
+      showCharacterModal(closestGym, Math.round(closestDist));
+    } else {
+      toast('No gym within range. Request your gym');
+      if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
+    }
+  }, err => {
+    console.error('[GYES GPS error]', err);
+    let msg = 'Enable location to check in';
+    if (err.code === 1) msg = 'Location permission denied';
+    else if (err.code === 2) msg = 'Location unavailable';
+    else if (err.code === 3) msg = 'Location request timed out';
+    toast(msg);
+    if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+
+function showCharacterModal(gym, distMeters) {
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)window.cancelGymCheckIn()">
+      <div class="modal" data-testid="character-modal">
+        <h3>📍 ${escapeHtml(gym.name)}</h3>
+        <div style="text-align:center;color:var(--text2);font-size:11px;letter-spacing:1.5px;margin-top:-8px;margin-bottom:4px">${distMeters}m away · Pick who you train as</div>
+        <div class="char-section">Character</div>
+        <div class="char-grid">
+          ${CHARACTERS.map(c => `<button class="char-btn" onclick="window.confirmCheckIn('${c.id}', null, ${JSON.stringify(gym.name)})" data-testid="char-${c.id}">
+            <div class="char-icon">${c.svg}</div>
+            <div class="char-name">${c.name}</div>
+          </button>`).join('')}
+        </div>
+        <div class="char-section">— or NPC —</div>
+        <div class="char-grid">
+          ${NPCS.map(n => `<button class="char-btn npc-btn" onclick="window.confirmCheckIn(null, '${n.id}', ${JSON.stringify(gym.name)})" data-testid="npc-${n.id}">
+            <div class="char-icon">${n.svg}</div>
+            <div class="char-name">${n.name}</div>
+          </button>`).join('')}
+        </div>
+        <button class="btn-secondary" style="margin-top:14px" onclick="window.cancelGymCheckIn()" data-testid="char-modal-cancel">Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+window.cancelGymCheckIn = () => {
+  const o = document.querySelector('.modal-overlay');
+  if (o) o.remove();
+  const btn = document.getElementById('checkInBtn');
+  if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
+};
+
+window.confirmCheckIn = async (charId, npcId, gymName) => {
+  const o = document.querySelector('.modal-overlay');
+  if (o) o.remove();
+  await allowCheckIn(charId, npcId, gymName);
+};
+
+function getCharLabel(id) {
+  const c = CHARACTERS.find(x => x.id === id) || NPCS.find(x => x.id === id);
+  return c ? c.name : id;
+}
+
+async function allowCheckIn(charId, npcId, gymName) {
   const today = getDayKey();
   const field = mode === 'solo' ? 'soloStreak' : 'streak';
   const newStreak = (userData[field] || 0) + 1;
-  const updates = { lastCheckIn: today, [field]: newStreak };
+  const updates = {
+    lastCheckIn: today,
+    [field]: newStreak,
+    lastGym: gymName || null,
+    lastCharacter: charId || npcId || null
+  };
   if (mode === 'build' && (userData.buildStage || 0) < BUILD_TOTAL) {
     updates.buildStage = (userData.buildStage || 0) + 1;
   }
   try {
     await updateDoc(doc(db, 'users', currentUser.uid), updates);
     userData = { ...userData, ...updates };
-    toast(`+1 Day! Streak: ${newStreak}`);
+    const charName = charId || npcId ? ' as ' + getCharLabel(charId || npcId) : '';
+    const gymPart = gymName ? ' @ ' + gymName : '';
+    toast(`+1 Day${gymPart}${charName}!`);
     showDashboard();
   } catch (e) { toast('Check-in failed: ' + e.message); }
-};
+}
 
 window.resetBuild = async () => {
   if (!confirm('Reset your build progress to 0? Your streak stays.')) return;
@@ -826,7 +1015,28 @@ function toast(msg) {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+    navigator.serviceWorker.register('/service-worker.js').then((reg) => {
+      // Force-check for updates every time the page loads
+      reg.update();
+      // If a new SW is waiting, activate it immediately
+      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            // New version installed — tell it to take over and reload
+            nw.postMessage({ type: 'SKIP_WAITING' });
+          }
+        });
+      });
+    }).catch(() => {});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    });
   });
 }
 </script>
