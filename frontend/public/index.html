@@ -356,7 +356,7 @@ let theme = localStorage.getItem('theme') || 'dark';
 document.documentElement.setAttribute('data-theme', theme);
 
 // ===== TEST FLAGS — flip BOTH to false before App Store submit =====
-const APP_VERSION = 'v5.2026-01-r6-build-gate';
+const APP_VERSION = 'v5.2026-01-r7-no-char';
 const TEST_FAST_TIME = true;   // 30 seconds = 1 day (vs 24-hour cooldown)
 const TEST_BIG_RADIUS = true;  // 3-mile gym radius (vs 200m prod)
 
@@ -642,7 +642,7 @@ function showDashboard() {
         <span class="mode-tag">${isSolo ? 'SOLO' : 'BUILD'}</span>
       </div>
       <div class="${isSolo ? 'streak-solo' : 'streak'}" data-testid="streak-count">${streak}</div>
-      ${userData.lastGym && userData.lastCheckIn === getDayKey() ? `<div class="gym-banner" data-testid="last-gym-banner"><span class="pin">📍</span><span>Today @ <span class="gym-name">${escapeHtml(userData.lastGym)}</span>${userData.lastCharacter ? ' as <span class="gym-name">' + escapeHtml(getCharLabel(userData.lastCharacter)) + '</span>' : ''}</span></div>` : ''}
+      ${userData.lastGym && userData.lastCheckIn === getDayKey() ? `<div class="gym-banner" data-testid="last-gym-banner"><span class="pin">📍</span><span>Today @ <span class="gym-name">${escapeHtml(userData.lastGym)}</span></span></div>` : ''}
       <button id="checkInBtn" ${checkedToday ? 'disabled' : ''} onclick="window.checkIn()" class="${isSolo ? 'btn-solo' : ''}" data-testid="check-in-button">
         ${checkedToday ? '✓ Checked In · Wait ' + (TEST_FAST_TIME ? '30s' : 'Tomorrow') : (isSolo ? 'Check In' : '📍 Check In at Gym')}
       </button>
@@ -768,7 +768,8 @@ window.useTestLocation = (gymIndex) => {
   const o = document.querySelector('.modal-overlay');
   if (o) o.remove();
   console.log(`[GYES TEST] Manual override: pretending to be at ${gym.name}`);
-  showCharacterModal(gym, 0);
+  // Skip character modal — check in directly
+  allowCheckIn(null, null, gym.name);
 };
 
 function showGpsHelpModal(reason) {
@@ -854,7 +855,8 @@ function checkInAtGym() {
 
     if (closestDist < RADIUS_METERS) {
       if (btn) btn.textContent = '✓ At ' + closestGym.name;
-      showCharacterModal(closestGym, Math.round(closestDist));
+      // Skip character/NPC modal — check-in is gym-only now
+      allowCheckIn(null, null, closestGym.name);
     } else {
       toast(`No gym within ${TEST_BIG_RADIUS ? '3 miles' : '200m'} (closest: ${Math.round(closestDist)}m)`);
       if (btn) { btn.disabled = false; btn.textContent = '📍 Check In at Gym'; }
